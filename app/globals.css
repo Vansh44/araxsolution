@@ -23,9 +23,11 @@
   margin: 0;
   padding: 0;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   background: var(--navy);
   color: var(--text-primary);
@@ -34,16 +36,20 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+
 ::selection {
   background: var(--accent);
   color: var(--navy);
 }
+
 ::-webkit-scrollbar {
   width: 4px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--navy);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--text-faint);
   border-radius: 2px;
@@ -59,6 +65,7 @@ body {
     transform: translateY(0);
   }
 }
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -67,6 +74,7 @@ body {
     opacity: 1;
   }
 }
+
 @keyframes pulseDot {
   0%,
   100% {
@@ -78,27 +86,35 @@ body {
     transform: scale(0.85);
   }
 }
+
 .animate-fade-up {
   animation: fadeUp 0.6s ease both;
 }
+
 .animate-fade-in {
   animation: fadeIn 0.5s ease both;
 }
+
 .delay-100 {
   animation-delay: 0.1s;
 }
+
 .delay-200 {
   animation-delay: 0.2s;
 }
+
 .delay-300 {
   animation-delay: 0.3s;
 }
+
 .delay-400 {
   animation-delay: 0.4s;
 }
+
 .delay-500 {
   animation-delay: 0.5s;
 }
+
 .pulse-dot {
   display: inline-block;
   width: 6px;

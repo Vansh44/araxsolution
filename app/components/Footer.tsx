@@ -1,9 +1,11 @@
 "use client";
+
 const navLinks = [
-  { label: "Our Model", href: "#model" },
-  { label: "Challenges", href: "#challenges" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "Engage", href: "#engage" },
+  { label: "Who We Are", href: "#who-we-are" },
+  { label: "What We Do", href: "#what-we-do" },
+  { label: "Work With Us", href: "#work-with-us" },
+  { label: "News / Blog", href: "#news-blog" },
+  { label: "Contact Us", href: "#contact" },
 ];
 
 const services = [
@@ -24,22 +26,21 @@ export default function Footer() {
     >
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "2fr 1fr 1fr",
-            gap: "3rem",
-            paddingBottom: "2.5rem",
-            borderBottom: "1px solid var(--border)",
-          }}
           className="footer-inner"
+          style={{
+            borderBottom: "1px solid var(--border)",
+            display: "grid",
+            gap: "3rem",
+            gridTemplateColumns: "2fr 1fr 1fr",
+            paddingBottom: "2.5rem",
+          }}
         >
-          {/* Brand */}
           <div>
             <p
               style={{
+                color: "var(--white)",
                 fontFamily: "var(--font-display)",
                 fontSize: "1.1rem",
-                color: "var(--white)",
                 marginBottom: "0.5rem",
               }}
             >
@@ -48,81 +49,40 @@ export default function Footer() {
             </p>
             <p
               style={{
-                fontSize: "0.8rem",
                 color: "var(--text-muted)",
+                fontSize: "0.8rem",
                 marginBottom: "0.3rem",
               }}
             >
               Simplifying Complexity. Delivering Results.
             </p>
-            <p style={{ fontSize: "0.72rem", color: "var(--text-faint)" }}>
+            <p style={{ color: "var(--text-faint)", fontSize: "0.72rem" }}>
               ARAX Holdings Pty Ltd ATF ARAX Solutions Trust
               <br />
               ABN: 72 524 382 619
             </p>
           </div>
 
-          {/* Company */}
           <div>
-            <p
-              style={{
-                fontSize: "0.68rem",
-                fontWeight: 600,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "var(--text-faint)",
-                marginBottom: "1rem",
-              }}
-            >
-              Company
-            </p>
+            <FooterHeading>Company</FooterHeading>
             <ul style={{ listStyle: "none" }}>
-              {navLinks.map((l) => (
-                <li key={l.href} style={{ marginBottom: "0.5rem" }}>
-                  <a
-                    href={l.href}
-                    style={{
-                      textDecoration: "none",
-                      color: "var(--text-muted)",
-                      fontSize: "0.83rem",
-                      transition: "color 0.2s",
-                    }}
-                    onMouseEnter={(e) =>
-                      ((e.target as HTMLElement).style.color = "var(--accent)")
-                    }
-                    onMouseLeave={(e) =>
-                      ((e.target as HTMLElement).style.color =
-                        "var(--text-muted)")
-                    }
-                  >
-                    {l.label}
-                  </a>
-                </li>
+              {navLinks.map((link) => (
+                <FooterLink key={link.href} href={link.href}>
+                  {link.label}
+                </FooterLink>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
           <div>
-            <p
-              style={{
-                fontSize: "0.68rem",
-                fontWeight: 600,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "var(--text-faint)",
-                marginBottom: "1rem",
-              }}
-            >
-              Services
-            </p>
+            <FooterHeading>Services</FooterHeading>
             <ul style={{ listStyle: "none" }}>
-              {services.map((s) => (
-                <li key={s} style={{ marginBottom: "0.5rem" }}>
+              {services.map((service) => (
+                <li key={service} style={{ marginBottom: "0.5rem" }}>
                   <span
-                    style={{ fontSize: "0.83rem", color: "var(--text-muted)" }}
+                    style={{ color: "var(--text-muted)", fontSize: "0.83rem" }}
                   >
-                    {s}
+                    {service}
                   </span>
                 </li>
               ))}
@@ -130,17 +90,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
-            paddingTop: "1.5rem",
-            fontSize: "0.75rem",
             color: "var(--text-faint)",
+            display: "flex",
             flexWrap: "wrap",
+            fontSize: "0.75rem",
             gap: "0.5rem",
+            justifyContent: "space-between",
+            paddingTop: "1.5rem",
           }}
         >
           <span>
@@ -148,7 +107,7 @@ export default function Footer() {
             Solutions Trust. All rights reserved.
           </span>
           <span style={{ color: "var(--accent)" }}>
-            Australia-Led · Globally Capable
+            Australian-Based · Technically Focused
           </span>
         </div>
       </div>
@@ -159,5 +118,45 @@ export default function Footer() {
         }
       `}</style>
     </footer>
+  );
+}
+
+function FooterHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      style={{
+        color: "var(--text-faint)",
+        fontSize: "0.68rem",
+        fontWeight: 600,
+        letterSpacing: "0.14em",
+        marginBottom: "1rem",
+        textTransform: "uppercase",
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
+function FooterLink({
+  children,
+  href,
+}: {
+  children: React.ReactNode;
+  href: string;
+}) {
+  return (
+    <li style={{ marginBottom: "0.5rem" }}>
+      <a
+        href={href}
+        style={{
+          color: "var(--text-muted)",
+          fontSize: "0.83rem",
+          textDecoration: "none",
+        }}
+      >
+        {children}
+      </a>
+    </li>
   );
 }
