@@ -1,11 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 
 const links = [
-  { label: "Challenges", href: "#challenges" },
-  { label: "Model", href: "#model" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "Engage", href: "#engage" },
+  { label: "Who We Are", href: "#who-we-are" },
+  { label: "What We Do", href: "#what-we-do" },
+  { label: "Work With Us", href: "#work-with-us" },
+  { label: "News / Blog", href: "#news-blog" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Nav() {
@@ -37,82 +39,68 @@ export default function Nav() {
         transition: "background 0.4s, border-color 0.4s, backdrop-filter 0.4s",
       }}
     >
-      {/* Logo */}
       <a href="#home" style={{ textDecoration: "none" }}>
         <span
           style={{
             fontFamily: "var(--font-display)",
             fontSize: "1.15rem",
             color: "var(--white)",
-            letterSpacing: "-0.01em",
           }}
         >
           ARAX <span style={{ color: "var(--accent)" }}>Solutions</span>
         </span>
       </a>
 
-      {/* Desktop links */}
       <ul
-        style={{
-          display: "flex",
-          gap: "2.5rem",
-          listStyle: "none",
-        }}
         className="desktop-nav"
+        style={{ display: "flex", gap: "2rem", listStyle: "none" }}
       >
-        {links.map((l) => (
-          <li key={l.href}>
+        {links.map((link) => (
+          <li key={link.href}>
             <a
-              href={l.href}
+              href={link.href}
               style={{
-                textDecoration: "none",
                 color: "var(--text-muted)",
-                fontSize: "0.78rem",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
+                fontSize: "0.76rem",
                 fontWeight: 500,
+                letterSpacing: "0.1em",
+                textDecoration: "none",
+                textTransform: "uppercase",
                 transition: "color 0.2s",
               }}
-              onMouseEnter={(e) =>
-                ((e.target as HTMLElement).style.color = "var(--accent)")
+              onMouseEnter={(event) =>
+                ((event.target as HTMLElement).style.color = "var(--accent)")
               }
-              onMouseLeave={(e) =>
-                ((e.target as HTMLElement).style.color = "var(--text-muted)")
+              onMouseLeave={(event) =>
+                ((event.target as HTMLElement).style.color =
+                  "var(--text-muted)")
               }
             >
-              {l.label}
+              {link.label}
             </a>
           </li>
         ))}
       </ul>
 
-      {/* CTA */}
       <a
-        href="#engage"
+        href="#contact"
         style={{
           background: "var(--accent)",
-          color: "var(--navy)",
-          padding: "0.5rem 1.4rem",
           borderRadius: "3px",
+          color: "var(--navy)",
           fontSize: "0.78rem",
           fontWeight: 600,
-          textDecoration: "none",
           letterSpacing: "0.08em",
+          padding: "0.5rem 1.4rem",
+          textDecoration: "none",
           textTransform: "uppercase",
-          transition: "opacity 0.2s",
         }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLElement).style.opacity = "0.85")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLElement).style.opacity = "1")
-        }
       >
-        Get in Touch
+        Contact Us
       </a>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 860px) {
           .desktop-nav { display: none !important; }
         }
       `}</style>

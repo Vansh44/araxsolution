@@ -1,70 +1,69 @@
 "use client";
+
 export default function Hero() {
   return (
     <section
       id="home"
       style={{
-        minHeight: "100vh",
-        display: "flex",
         alignItems: "center",
+        display: "flex",
+        minHeight: "100vh",
+        overflow: "hidden",
         padding: "9rem 3rem 6rem",
         position: "relative",
-        overflow: "hidden",
       }}
     >
-      {/* Background radial glows */}
       <div
         aria-hidden
         style={{
-          position: "absolute",
-          inset: 0,
           background:
-            "radial-gradient(ellipse 55% 60% at 65% 45%, rgba(0,184,156,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 15% 75%, rgba(22,36,52,0.6) 0%, transparent 65%)",
+            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 112px)",
+          inset: 0,
           pointerEvents: "none",
+          position: "absolute",
         }}
       />
 
       <div
-        style={{
-          maxWidth: 1080,
-          margin: "0 auto",
-          width: "100%",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "5rem",
-          alignItems: "center",
-          position: "relative",
-        }}
         className="hero-grid"
+        style={{
+          alignItems: "center",
+          display: "grid",
+          gap: "5rem",
+          gridTemplateColumns: "1fr 1fr",
+          margin: "0 auto",
+          maxWidth: 1080,
+          position: "relative",
+          width: "100%",
+        }}
       >
-        {/* Left */}
         <div>
           <p
             className="animate-fade-up delay-100"
             style={{
+              alignItems: "center",
+              color: "var(--accent)",
+              display: "flex",
               fontSize: "0.7rem",
               fontWeight: 600,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "var(--accent)",
-              marginBottom: "1.4rem",
-              display: "flex",
-              alignItems: "center",
               gap: "0.7rem",
+              letterSpacing: "0.2em",
+              marginBottom: "1.4rem",
+              textTransform: "uppercase",
             }}
           >
             <span className="pulse-dot" />
-            Australia-Led · Globally Capable
+            Australian-Based · SCADA · Control · Telemetry
           </p>
 
           <h1
             className="animate-fade-up delay-200"
             style={{
+              color: "var(--white)",
               fontFamily: "var(--font-display)",
               fontSize: "clamp(2.6rem, 4.5vw, 4rem)",
-              lineHeight: 1.08,
-              color: "var(--white)",
               letterSpacing: "-0.015em",
+              lineHeight: 1.08,
               marginBottom: "1.6rem",
             }}
           >
@@ -80,136 +79,89 @@ export default function Hero() {
           <p
             className="animate-fade-up delay-300"
             style={{
-              fontSize: "0.95rem",
               color: "var(--text-muted)",
-              maxWidth: 420,
-              marginBottom: "2.5rem",
+              fontSize: "0.95rem",
               lineHeight: 1.8,
+              marginBottom: "2.5rem",
+              maxWidth: 420,
             }}
           >
-            ARAX Solutions Trust operates a structured, Australia-led delivery
-            model across project management, automation, SCADA, control systems,
-            and technical support engagements.
+            ARAX Solutions Trust helps clients simplify complex project,
+            automation, SCADA, control, and telemetry environments with
+            practical coordination, technical support, and reliable delivery.
           </p>
 
           <div
             className="animate-fade-up delay-400"
-            style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
+            style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
           >
-            <a
-              href="#model"
-              style={{
-                background: "var(--accent)",
-                color: "var(--navy)",
-                padding: "0.8rem 1.8rem",
-                borderRadius: "3px",
-                fontWeight: 600,
-                fontSize: "0.85rem",
-                textDecoration: "none",
-                letterSpacing: "0.04em",
-                transition: "opacity 0.2s, transform 0.15s",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.4rem",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.opacity = "0.88";
-                (e.currentTarget as HTMLElement).style.transform =
-                  "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.opacity = "1";
-                (e.currentTarget as HTMLElement).style.transform =
-                  "translateY(0)";
-              }}
-            >
-              Our Delivery Model →
-            </a>
-            <a
-              href="#challenges"
-              style={{
-                border: "1px solid var(--border-hover)",
-                color: "var(--text-primary)",
-                padding: "0.8rem 1.8rem",
-                borderRadius: "3px",
-                fontWeight: 500,
-                fontSize: "0.85rem",
-                textDecoration: "none",
-                transition: "border-color 0.2s, background 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor =
-                  "var(--accent-border)";
-                (e.currentTarget as HTMLElement).style.background =
-                  "var(--accent-dim)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor =
-                  "var(--border-hover)";
-                (e.currentTarget as HTMLElement).style.background =
-                  "transparent";
-              }}
-            >
-              See How We Help
-            </a>
+            <HeroButton href="#what-we-do" primary>
+              What We Do →
+            </HeroButton>
+            <HeroButton href="#who-we-are">Who We Are</HeroButton>
           </div>
         </div>
 
-        {/* Right — stat grid */}
         <div
           className="animate-fade-up delay-300"
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
             gap: "1rem",
+            gridTemplateColumns: "1fr 1fr",
           }}
         >
-          {[
-            {
-              num: "100%",
-              label: "Australia-led client engagement & governance",
-              icon: "🇦🇺",
-            },
-            {
-              num: "3+",
-              label: "Flexible engagement models available",
-              icon: "⚙",
-            },
-          ].map((s) => (
-            <StatCard key={s.num} {...s} />
-          ))}
+          <StatCard
+            icon="AU"
+            label="Australian-based service provider"
+            num="100%"
+          />
+          <StatCard
+            icon="IN"
+            label="Water, wastewater, power, and mining sectors"
+            num="4"
+          />
           <div
             style={{
-              gridColumn: "span 2",
               background: "var(--accent-dim)",
               border: "1px solid var(--accent-border)",
               borderRadius: "10px",
+              gridColumn: "span 2",
               padding: "1.6rem",
             }}
           >
-            <div style={{ fontSize: "1.2rem", marginBottom: "0.6rem" }}>🎯</div>
             <div
               style={{
+                color: "var(--accent)",
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                marginBottom: "0.6rem",
+              }}
+            >
+              FOCUS
+            </div>
+            <div
+              style={{
+                color: "var(--white)",
                 fontFamily: "var(--font-display)",
                 fontSize: "1.8rem",
-                color: "var(--white)",
                 lineHeight: 1,
                 marginBottom: "0.4rem",
               }}
             >
-              One{" "}
+              Simplifying{" "}
               <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
-                Model.
+                Complexity.
               </span>
             </div>
             <div
               style={{
-                fontSize: "0.78rem",
                 color: "var(--text-muted)",
+                fontSize: "0.78rem",
                 lineHeight: 1.5,
               }}
             >
-              Local accountability · Scalable execution · Consistent quality
+              Project clarity · Operational continuity · High-quality results
             </div>
           </div>
         </div>
@@ -217,24 +169,50 @@ export default function Hero() {
 
       <style>{`
         @media (max-width: 860px) {
-          .hero-grid {
-            grid-template-columns: 1fr !important;
-            gap: 3rem !important;
-          }
+          .hero-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
         }
       `}</style>
     </section>
   );
 }
 
-function StatCard({
-  num,
-  label,
-  icon,
+function HeroButton({
+  children,
+  href,
+  primary = false,
 }: {
-  num: string;
-  label: string;
+  children: React.ReactNode;
+  href: string;
+  primary?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      style={{
+        background: primary ? "var(--accent)" : "transparent",
+        border: primary ? "none" : "1px solid var(--border-hover)",
+        borderRadius: "3px",
+        color: primary ? "var(--navy)" : "var(--text-primary)",
+        fontSize: "0.85rem",
+        fontWeight: primary ? 600 : 500,
+        letterSpacing: "0.04em",
+        padding: "0.8rem 1.8rem",
+        textDecoration: "none",
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+function StatCard({
+  icon,
+  label,
+  num,
+}: {
   icon: string;
+  label: string;
+  num: string;
 }) {
   return (
     <div
@@ -243,40 +221,39 @@ function StatCard({
         border: "1px solid var(--border)",
         borderRadius: "10px",
         padding: "1.4rem",
-        transition: "border-color 0.2s, background 0.2s",
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor =
-          "var(--accent-border)";
-        (e.currentTarget as HTMLElement).style.background = "var(--accent-dim)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-        (e.currentTarget as HTMLElement).style.background =
-          "rgba(255,255,255,0.03)";
       }}
     >
-      <div style={{ fontSize: "1.3rem", marginBottom: "0.7rem" }}>{icon}</div>
       <div
         style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "2.2rem",
+          color: "var(--accent)",
+          fontSize: "0.72rem",
+          fontWeight: 700,
+          letterSpacing: "0.14em",
+          marginBottom: "0.7rem",
+        }}
+      >
+        {icon}
+      </div>
+      <div
+        style={{
           color: "var(--white)",
+          fontFamily: "var(--font-display)",
+          fontSize: "1.65rem",
           lineHeight: 1,
-          marginBottom: "0.35rem",
+          marginBottom: "0.5rem",
         }}
       >
         {num}
       </div>
-      <div
+      <p
         style={{
-          fontSize: "0.77rem",
           color: "var(--text-muted)",
-          lineHeight: 1.45,
+          fontSize: "0.78rem",
+          lineHeight: 1.5,
         }}
       >
         {label}
-      </div>
+      </p>
     </div>
   );
 }

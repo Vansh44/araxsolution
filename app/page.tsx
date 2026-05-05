@@ -1,9 +1,10 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Challenges from "./components/Challenges";
-import Model from "./components/Model";
-import Benefits from "./components/Benefits";
-import Engage from "./components/Engage";
+import WhoWeAre from "./components/WhoWeAre";
+import WhatWeDo from "./components/WhatWeDo";
+import WorkWithUs from "./components/WorkWithUs";
+import NewsBlog from "./components/NewsBlog";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function Home() {
@@ -12,10 +13,11 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Challenges />
-        <Model />
-        <Benefits />
-        <Engage />
+        <WhoWeAre />
+        <WhatWeDo />
+        <WorkWithUs />
+        <NewsBlog />
+        <Contact />
       </main>
       <Footer />
     </>
