@@ -1,106 +1,189 @@
 "use client";
 
-const facts = [
-  "Australian-based service provider",
-  "Operated by ARAX Holdings Pty Ltd as Trustee",
-  "ABN 72 524 382 619",
+import React from "react";
+
+const values = [
+  { icon: "🛡️", title: "Integrity" },
+  { icon: "⭐", title: "Excellence" },
+  { icon: "🤝", title: "Reliability" },
+  { icon: "💡", title: "Innovation" },
+  { icon: "🔗", title: "Collaboration" },
+  { icon: "🎯", title: "Customer Focus" },
 ];
 
 export default function WhoWeAre() {
   return (
-    <section
-      id="who-we-are"
-      style={{ background: "var(--navy-mid)", padding: "7rem 3rem" }}
-    >
-      <div
-        className="who-grid"
-        style={{
-          alignItems: "start",
-          display: "grid",
-          gap: "4rem",
-          gridTemplateColumns: "0.9fr 1.1fr",
-          margin: "0 auto",
-          maxWidth: 1080,
-        }}
-      >
-        <div>
-          <Eyebrow>Who We Are</Eyebrow>
-          <h2
-            style={{
-              color: "var(--white)",
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
-              marginBottom: "1rem",
-            }}
-          >
-            A practical delivery partner for complex technical environments.
-          </h2>
-          <p
-            style={{
-              color: "var(--text-muted)",
-              fontSize: "0.92rem",
-              lineHeight: 1.8,
-            }}
-          >
-            ARAX Solutions Trust supports organisations that need dependable
-            project execution, operational continuity, and clearer control over
-            technical delivery. We work closely with client teams to reduce
-            delivery risk, strengthen communication, and keep projects moving.
-          </p>
-        </div>
-
+    <section style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}>
+      <div style={{ margin: "0 auto", maxWidth: 1080 }}>
+        
+        {/* About Section */}
         <div
+          className="who-about"
           style={{
-            background: "rgba(255,255,255,0.025)",
-            border: "1px solid var(--border)",
-            borderRadius: "10px",
-            overflow: "hidden",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "4rem",
+            marginBottom: "5rem",
+            alignItems: "center",
           }}
         >
-          {facts.map((fact, index) => (
-            <div
-              key={fact}
+          <div>
+            <Eyebrow>About Us</Eyebrow>
+            <h2
               style={{
-                borderTop: index === 0 ? "none" : "1px solid var(--border)",
-                display: "grid",
-                gridTemplateColumns: "70px 1fr",
-                minHeight: 82,
+                color: "var(--white)",
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
+                marginBottom: "1.2rem",
               }}
             >
-              <div
+              Dependable delivery for complex technical environments.
+            </h2>
+            <p
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.95rem",
+                lineHeight: 1.8,
+              }}
+            >
+              Operated by ARAX Holdings Pty Ltd as Trustee, we specialise in
+              project management, automation, and technical support for SCADA,
+              control, and telemetry systems. Based in Springfield Lakes,
+              Queensland, we serve clients across water & wastewater, power &
+              renewables, and mining sectors.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gap: "1.5rem",
+            }}
+          >
+            {/* Mission & Vision */}
+            <div
+              style={{
+                background: "rgba(255,255,255,0.025)",
+                border: "1px solid var(--border)",
+                borderRadius: "10px",
+                padding: "1.8rem",
+              }}
+            >
+              <h3
                 style={{
-                  alignItems: "center",
-                  borderRight: "1px solid var(--border)",
                   color: "var(--accent)",
-                  display: "flex",
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  justifyContent: "center",
-                  letterSpacing: "0.14em",
-                }}
-              >
-                0{index + 1}
-              </div>
-              <div
-                style={{
-                  alignItems: "center",
-                  color: "var(--text-primary)",
-                  display: "flex",
                   fontSize: "0.9rem",
-                  lineHeight: 1.55,
-                  padding: "1.2rem 1.4rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.5rem",
                 }}
               >
-                {fact}
-              </div>
+                Our Mission
+              </h3>
+              <p
+                style={{
+                  color: "var(--text-primary)",
+                  fontSize: "0.9rem",
+                  lineHeight: 1.6,
+                }}
+              >
+                To provide structured, accountable, and high-quality delivery
+                support that simplifies complexity and ensures operational
+                continuity for our clients.
+              </p>
             </div>
-          ))}
+
+            <div
+              style={{
+                background: "rgba(255,255,255,0.025)",
+                border: "1px solid var(--border)",
+                borderRadius: "10px",
+                padding: "1.8rem",
+              }}
+            >
+              <h3
+                style={{
+                  color: "var(--accent)",
+                  fontSize: "0.9rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.5rem",
+                }}
+              >
+                Our Vision
+              </h3>
+              <p
+                style={{
+                  color: "var(--text-primary)",
+                  fontSize: "0.9rem",
+                  lineHeight: 1.6,
+                }}
+              >
+                To be the most trusted delivery partner in Australia for
+                automation, control, and critical infrastructure projects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Values Grid */}
+        <div>
+          <Eyebrow>Our Core Values</Eyebrow>
+          <div
+            className="values-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "1.2rem",
+            }}
+          >
+            {values.map((v) => (
+              <div
+                key={v.title}
+                style={{
+                  background: "rgba(255,255,255,0.02)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "8px",
+                  padding: "1.6rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "1rem",
+                  transition: "background 0.2s",
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.background =
+                    "rgba(255,255,255,0.04)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.background =
+                    "rgba(255,255,255,0.02)")
+                }
+              >
+                <div style={{ fontSize: "1.6rem" }}>{v.icon}</div>
+                <div
+                  style={{
+                    color: "var(--white)",
+                    fontSize: "0.95rem",
+                    fontWeight: 600,
+                  }}
+                >
+                  {v.title}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       <style>{`
         @media (max-width: 860px) {
-          .who-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+          .who-about { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+          .values-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        @media (max-width: 500px) {
+          .values-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

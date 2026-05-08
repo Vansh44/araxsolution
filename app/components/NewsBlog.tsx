@@ -1,56 +1,76 @@
 "use client";
 
+import Link from "next/link";
+
 const posts = [
   {
-    label: "Delivery Note",
-    title: "Reducing delivery risk in SCADA and telemetry projects",
-    desc: "How clearer scope, reporting cadence, and stakeholder alignment can protect technical projects from avoidable drift.",
+    title: "Managing SCADA Upgrade Projects in the Water Sector",
+    date: "May 2025",
+    excerpt: "Insights into navigating complex SCADA system upgrades with minimal operational downtime and strict compliance tracking.",
+    link: "#",
   },
   {
-    label: "Operations",
-    title: "Why document control matters in live operational environments",
-    desc: "Reliable records help teams maintain continuity, respond faster, and make better decisions as systems evolve.",
+    title: "Why Document Control is the Silent Risk in Industrial Projects",
+    date: "April 2025",
+    excerpt: "Exploring how poorly managed drawings, schematics, and 'as-is' documentation lead to massive cost overruns and compliance failures.",
+    link: "#",
   },
   {
-    label: "Insights",
-    title: "Dashboards that support action, not just reporting",
-    desc: "Practical visibility should make risk, progress, blockers, and ownership easier to understand at a glance.",
+    title: "Building Operational Dashboards That Actually Get Used",
+    date: "March 2025",
+    excerpt: "A practical guide to implementing reporting frameworks that focus on clarity, accuracy, and true operational value.",
+    link: "#",
   },
 ];
 
 export default function NewsBlog() {
   return (
-    <section id="news-blog" style={{ padding: "7rem 3rem" }}>
+    <section id="news-blog" style={{ padding: "5rem 3rem" }}>
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        <Eyebrow>News / Blog</Eyebrow>
-        <h2
+        <div
           style={{
-            color: "var(--white)",
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
-            marginBottom: "0.75rem",
-          }}
-        >
-          Practical thinking for project and operational teams.
-        </h2>
-        <p
-          style={{
-            color: "var(--text-muted)",
-            fontSize: "0.92rem",
-            lineHeight: 1.75,
+            alignItems: "end",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "2rem",
+            justifyContent: "space-between",
             marginBottom: "3.5rem",
-            maxWidth: 520,
           }}
         >
-          A place for updates, field notes, and useful perspectives from ARAX
-          Solutions Trust.
-        </p>
+          <div>
+            <Eyebrow>News / Blog</Eyebrow>
+            <h2
+              style={{
+                color: "var(--white)",
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
+              }}
+            >
+              Insights & Updates.
+            </h2>
+          </div>
+          <Link
+            href="#"
+            style={{
+              color: "var(--accent)",
+              fontSize: "0.85rem",
+              fontWeight: 600,
+              letterSpacing: "0.05em",
+              textDecoration: "none",
+              textTransform: "uppercase",
+              paddingBottom: "0.3rem",
+              borderBottom: "1px solid var(--accent-border)",
+            }}
+          >
+            View all articles →
+          </Link>
+        </div>
 
         <div
           className="blog-grid"
           style={{
             display: "grid",
-            gap: "1.25rem",
+            gap: "1.5rem",
             gridTemplateColumns: "repeat(3, 1fr)",
           }}
         >
@@ -58,30 +78,44 @@ export default function NewsBlog() {
             <article
               key={post.title}
               style={{
-                background: "rgba(255,255,255,0.025)",
+                background: "rgba(255,255,255,0.02)",
                 border: "1px solid var(--border)",
                 borderRadius: "10px",
-                minHeight: 260,
-                padding: "1.8rem",
+                display: "flex",
+                flexDirection: "column",
+                minHeight: 320,
+                padding: "2rem",
+                transition: "transform 0.2s, border-color 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.borderColor = "var(--border-hover)";
+                el.style.transform = "translateY(-3px)";
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.borderColor = "var(--border)";
+                el.style.transform = "translateY(0)";
               }}
             >
               <span
                 style={{
-                  color: "var(--accent)",
-                  fontSize: "0.68rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
+                  color: "var(--text-faint)",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.08em",
+                  marginBottom: "1rem",
                   textTransform: "uppercase",
                 }}
               >
-                {post.label}
+                {post.date}
               </span>
               <h3
                 style={{
                   color: "var(--white)",
-                  fontSize: "1rem",
+                  fontSize: "1.1rem",
                   lineHeight: 1.4,
-                  margin: "1rem 0 0.7rem",
+                  marginBottom: "1rem",
                 }}
               >
                 {post.title}
@@ -89,19 +123,38 @@ export default function NewsBlog() {
               <p
                 style={{
                   color: "var(--text-muted)",
-                  fontSize: "0.82rem",
+                  flexGrow: 1,
+                  fontSize: "0.85rem",
                   lineHeight: 1.65,
+                  marginBottom: "2rem",
                 }}
               >
-                {post.desc}
+                {post.excerpt}
               </p>
+              <Link
+                href={post.link}
+                style={{
+                  color: "var(--accent)",
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.04em",
+                  textDecoration: "none",
+                  textTransform: "uppercase",
+                  marginTop: "auto",
+                }}
+              >
+                Read more →
+              </Link>
             </article>
           ))}
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 860px) {
+        @media (max-width: 960px) {
+          .blog-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 680px) {
           .blog-grid { grid-template-columns: 1fr !important; }
           .blog-grid article { min-height: auto !important; }
         }
