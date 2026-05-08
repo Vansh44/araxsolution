@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const links = [
-  { label: "Who We Are", href: "#who-we-are" },
-  { label: "What We Do", href: "#what-we-do" },
-  { label: "Work With Us", href: "#work-with-us" },
-  { label: "News / Blog", href: "#news-blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Who We Are", href: "/who-we-are" },
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Work With Us", href: "/work-with-us" },
+  { label: "News / Blog", href: "/news-blog" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
@@ -39,7 +40,7 @@ export default function Nav() {
         transition: "background 0.4s, border-color 0.4s, backdrop-filter 0.4s",
       }}
     >
-      <a href="#home" style={{ textDecoration: "none" }}>
+      <Link href="/" style={{ textDecoration: "none" }}>
         <span
           style={{
             fontFamily: "var(--font-display)",
@@ -49,7 +50,7 @@ export default function Nav() {
         >
           ARAX <span style={{ color: "var(--accent)" }}>Solutions</span>
         </span>
-      </a>
+      </Link>
 
       <ul
         className="desktop-nav"
@@ -57,7 +58,7 @@ export default function Nav() {
       >
         {links.map((link) => (
           <li key={link.href}>
-            <a
+            <Link
               href={link.href}
               style={{
                 color: "var(--text-muted)",
@@ -77,13 +78,13 @@ export default function Nav() {
               }
             >
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
 
-      <a
-        href="#contact"
+      <Link
+        href="/contact"
         style={{
           background: "var(--accent)",
           borderRadius: "3px",
@@ -97,7 +98,7 @@ export default function Nav() {
         }}
       >
         Contact Us
-      </a>
+      </Link>
 
       <style>{`
         @media (max-width: 860px) {

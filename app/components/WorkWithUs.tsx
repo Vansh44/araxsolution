@@ -1,111 +1,116 @@
 "use client";
 
-const steps = [
-  {
-    title: "Define the need",
-    desc: "We clarify the scope, stakeholders, constraints, risks, and expected outcomes before delivery begins.",
-  },
-  {
-    title: "Coordinate the work",
-    desc: "We align project tasks, vendors, documentation, reporting, and communication across the delivery environment.",
-  },
-  {
-    title: "Validate the outcome",
-    desc: "We keep quality, visibility, and practical handover at the centre of the engagement.",
-  },
+import Link from "next/link";
+
+const whyArax = [
+  "Local accountability, global efficiency",
+  "Rapid integration into existing client environments",
+  "Built-in knowledge transfer and documentation",
+  "Strong safety, compliance, and quality focus",
 ];
 
 export default function WorkWithUs() {
   return (
     <section
       id="work-with-us"
-      style={{ background: "var(--navy-mid)", padding: "7rem 3rem" }}
+      style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}
     >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        <Eyebrow>Work With Us</Eyebrow>
-        <h2
-          style={{
-            color: "var(--white)",
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
-            marginBottom: "0.75rem",
-          }}
-        >
-          Flexible support for project-based and ongoing work.
-        </h2>
-        <p
-          style={{
-            color: "var(--text-muted)",
-            fontSize: "0.92rem",
-            lineHeight: 1.75,
-            marginBottom: "3.5rem",
-            maxWidth: 560,
-          }}
-        >
-          ARAX can support defined projects, monthly service arrangements, or
-          short and long-term assignments where added capability is needed.
-        </p>
-
         <div
-          className="work-grid"
           style={{
-            border: "1px solid var(--border)",
-            borderRadius: "10px",
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            overflow: "hidden",
+            gap: "4rem",
+            gridTemplateColumns: "1fr 1fr",
+            alignItems: "center",
           }}
+          className="work-content"
         >
-          {steps.map((step, index) => (
-            <article
-              key={step.title}
+          <div>
+            <Eyebrow>Why ARAX</Eyebrow>
+            <h2
               style={{
-                background:
-                  index === 1
-                    ? "rgba(0,184,156,0.08)"
-                    : "rgba(255,255,255,0.02)",
-                borderLeft: index === 0 ? "none" : "1px solid var(--border)",
-                padding: "2rem",
+                color: "var(--white)",
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.9rem, 3vw, 2.7rem)",
+                marginBottom: "1.5rem",
               }}
             >
-              <span
-                style={{
-                  color: "var(--accent)",
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                }}
-              >
-                STEP 0{index + 1}
-              </span>
-              <h3
-                style={{
-                  color: "var(--white)",
-                  fontSize: "1rem",
-                  margin: "1rem 0 0.55rem",
-                }}
-              >
-                {step.title}
-              </h3>
-              <p
-                style={{
-                  color: "var(--text-muted)",
-                  fontSize: "0.82rem",
-                  lineHeight: 1.65,
-                }}
-              >
-                {step.desc}
-              </p>
-            </article>
-          ))}
+              Partnering for success.
+            </h2>
+            <ul style={{ listStyle: "none", padding: 0 }}>
+              {whyArax.map((item, index) => (
+                <li
+                  key={index}
+                  style={{
+                    color: "var(--text-primary)",
+                    fontSize: "0.95rem",
+                    marginBottom: "1rem",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.8rem",
+                  }}
+                >
+                  <span style={{ color: "var(--accent)" }}>✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            style={{
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid var(--border)",
+              borderRadius: "10px",
+              padding: "3rem",
+              textAlign: "center",
+            }}
+          >
+            <h3
+              style={{
+                color: "var(--white)",
+                fontSize: "1.4rem",
+                marginBottom: "1rem",
+                fontFamily: "var(--font-display)",
+              }}
+            >
+              Ready to streamline your delivery?
+            </h3>
+            <p
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.9rem",
+                marginBottom: "2rem",
+              }}
+            >
+              Whether you need end-to-end project execution or flexible resourcing, we are ready to assist.
+            </p>
+            <Link
+              href="/contact"
+              style={{
+                display: "inline-block",
+                background: "var(--accent)",
+                borderRadius: "3px",
+                color: "var(--navy)",
+                fontSize: "0.85rem",
+                fontWeight: 600,
+                letterSpacing: "0.05em",
+                padding: "0.9rem 2rem",
+                textDecoration: "none",
+                textTransform: "uppercase",
+                transition: "opacity 0.2s",
+              }}
+              onMouseEnter={(e) => ((e.target as HTMLElement).style.opacity = "0.9")}
+              onMouseLeave={(e) => ((e.target as HTMLElement).style.opacity = "1")}
+            >
+              Tell us about your project →
+            </Link>
+          </div>
         </div>
       </div>
 
       <style>{`
         @media (max-width: 860px) {
-          .work-grid { grid-template-columns: 1fr !important; }
-          .work-grid article { border-left: none !important; border-top: 1px solid var(--border); }
-          .work-grid article:first-child { border-top: none !important; }
+          .work-content { grid-template-columns: 1fr !important; gap: 3rem !important; }
         }
       `}</style>
     </section>

@@ -3,29 +3,33 @@
 const services = [
   {
     title: "Project Management & Coordination",
-    desc: "End-to-end project delivery, planning, scheduling, progress tracking, stakeholder communication, and vendor coordination.",
+    desc: "End-to-end delivery for SCADA, control, and telemetry projects. Planning, scheduling, risk management, vendor coordination, and stakeholder reporting.",
   },
   {
-    title: "Automation & Technical Support",
-    desc: "Support for SCADA, control, and telemetry environments where technical clarity and operational continuity matter.",
+    title: "Maintenance & Operational Support",
+    desc: "SCADA and control systems support, maintenance coordination, incident tracking, and performance dashboards (Power BI, Excel, SCADA integration).",
   },
   {
-    title: "Document Control & Administration",
-    desc: "Structured documentation, administrative support, project records, and controlled change management.",
+    title: "Administrative & Document Control",
+    desc: "Document control, records management, compliance tracking, invoice and timesheet administration, and governance support.",
   },
   {
-    title: "Reporting & Dashboards",
-    desc: "Practical reporting frameworks and dashboard development that improve visibility, alignment, and decision-making.",
+    title: "Automation & Process Improvement",
+    desc: "Workflow automation, process optimisation, system enhancement coordination, and efficiency improvements.",
   },
 ];
 
-const sectors = ["Water", "Wastewater", "Power", "Mining"];
+const sectors = [
+  "Water & Wastewater",
+  "Power & Renewable Energy",
+  "Mining & Resources",
+];
 
 export default function WhatWeDo() {
   return (
-    <section id="what-we-do" style={{ padding: "7rem 3rem" }}>
+    <section id="what-we-do" style={{ padding: "5rem 3rem", background: "var(--navy)" }}>
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        <Eyebrow>What We Do</Eyebrow>
+        <Eyebrow>Our Services</Eyebrow>
         <div
           className="what-intro"
           style={{
@@ -53,9 +57,9 @@ export default function WhatWeDo() {
               lineHeight: 1.75,
             }}
           >
-            Our work spans project coordination, automation services, document
-            control, reporting, dashboards, risk and issue management, and
-            support for business and compliance requirements.
+            Our work spans project coordination, operational support, document
+            control, and automation services to support business and compliance
+            requirements.
           </p>
         </div>
 

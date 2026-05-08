@@ -1,7 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/who-we-are",
+        destination: "/pages/who-we-are",
+      },
+      {
+        source: "/what-we-do",
+        destination: "/pages/what-we-do",
+      },
+      {
+        source: "/work-with-us",
+        destination: "/pages/work-with-us",
+      },
+      {
+        source: "/news-blog",
+        destination: "/pages/news-blog",
+      },
+      {
+        source: "/contact",
+        destination: "/pages/contact",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
