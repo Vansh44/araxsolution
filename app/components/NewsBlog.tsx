@@ -1,29 +1,13 @@
 "use client";
 
 import Link from "next/link";
-
-const posts = [
-  {
-    title: "Managing SCADA Upgrade Projects in the Water Sector",
-    date: "May 2025",
-    excerpt: "Insights into navigating complex SCADA system upgrades with minimal operational downtime and strict compliance tracking.",
-    link: "#",
-  },
-  {
-    title: "Why Document Control is the Silent Risk in Industrial Projects",
-    date: "April 2025",
-    excerpt: "Exploring how poorly managed drawings, schematics, and 'as-is' documentation lead to massive cost overruns and compliance failures.",
-    link: "#",
-  },
-  {
-    title: "Building Operational Dashboards That Actually Get Used",
-    date: "March 2025",
-    excerpt: "A practical guide to implementing reporting frameworks that focus on clarity, accuracy, and true operational value.",
-    link: "#",
-  },
-];
+import Image from "next/image";
+import { useState } from "react";
+import { blogPosts } from "../lib/blogData";
 
 export default function NewsBlog() {
+  const [showAll, setShowAll] = useState(false);
+  const displayedPosts = showAll ? blogPosts : blogPosts.slice(0, 3);
   return (
     <section id="news-blog" style={{ padding: "5rem 3rem" }}>
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
@@ -49,21 +33,26 @@ export default function NewsBlog() {
               Insights & Updates.
             </h2>
           </div>
-          <Link
-            href="#"
-            style={{
-              color: "var(--accent)",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              letterSpacing: "0.05em",
-              textDecoration: "none",
-              textTransform: "uppercase",
-              paddingBottom: "0.3rem",
-              borderBottom: "1px solid var(--accent-border)",
-            }}
-          >
-            View all articles →
-          </Link>
+          {!showAll && blogPosts.length > 3 && (
+            <button
+              onClick={() => setShowAll(true)}
+              style={{
+                color: "var(--accent)",
+                fontSize: "0.85rem",
+                fontWeight: 600,
+                letterSpacing: "0.05em",
+                textTransform: "uppercase",
+                background: "none",
+                border: "none",
+                borderBottom: "1px solid var(--accent-border)",
+                cursor: "pointer",
+                padding: 0,
+                paddingBottom: "0.3rem",
+              }}
+            >
+              View all articles →
+            </button>
+          )}
         </div>
 
         <div
@@ -74,9 +63,9 @@ export default function NewsBlog() {
             gridTemplateColumns: "repeat(3, 1fr)",
           }}
         >
-          {posts.map((post) => (
+          {displayedPosts.map((post, i) => (
             <article
-              key={post.title}
+              key={post.slug + i}
               style={{
                 background: "rgba(255,255,255,0.02)",
                 border: "1px solid var(--border)",
@@ -84,8 +73,8 @@ export default function NewsBlog() {
                 display: "flex",
                 flexDirection: "column",
                 minHeight: 320,
-                padding: "2rem",
                 transition: "transform 0.2s, border-color 0.2s",
+                overflow: "hidden",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
@@ -98,53 +87,63 @@ export default function NewsBlog() {
                 el.style.transform = "translateY(0)";
               }}
             >
-              <span
-                style={{
-                  color: "var(--text-faint)",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.08em",
-                  marginBottom: "1rem",
-                  textTransform: "uppercase",
-                }}
-              >
-                {post.date}
-              </span>
-              <h3
-                style={{
-                  color: "var(--white)",
-                  fontSize: "1.1rem",
-                  lineHeight: 1.4,
-                  marginBottom: "1rem",
-                }}
-              >
-                {post.title}
-              </h3>
-              <p
-                style={{
-                  color: "var(--text-muted)",
-                  flexGrow: 1,
-                  fontSize: "0.85rem",
-                  lineHeight: 1.65,
-                  marginBottom: "2rem",
-                }}
-              >
-                {post.excerpt}
-              </p>
-              <Link
-                href={post.link}
-                style={{
-                  color: "var(--accent)",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.04em",
-                  textDecoration: "none",
-                  textTransform: "uppercase",
-                  marginTop: "auto",
-                }}
-              >
-                Read more →
-              </Link>
+              <div style={{ position: "relative", width: "100%", height: "200px" }}>
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  style={{ objectFit: "cover", borderBottom: "1px solid var(--border)" }}
+                />
+              </div>
+              <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", flexGrow: 1 }}>
+                <span
+                  style={{
+                    color: "var(--text-faint)",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.08em",
+                    marginBottom: "0.8rem",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {post.date}
+                </span>
+                <h3
+                  style={{
+                    color: "var(--white)",
+                    fontSize: "1.05rem",
+                    lineHeight: 1.4,
+                    marginBottom: "1rem",
+                  }}
+                >
+                  {post.title}
+                </h3>
+                <p
+                  style={{
+                    color: "var(--text-muted)",
+                    flexGrow: 1,
+                    fontSize: "0.85rem",
+                    lineHeight: 1.65,
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  {post.excerpt}
+                </p>
+                <Link
+                  href={`/news-blog/${post.slug}`}
+                  style={{
+                    color: "var(--accent)",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.04em",
+                    textDecoration: "none",
+                    textTransform: "uppercase",
+                    marginTop: "auto",
+                  }}
+                >
+                  Read more →
+                </Link>
+              </div>
             </article>
           ))}
         </div>

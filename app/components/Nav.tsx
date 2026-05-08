@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { label: "Who We Are", href: "/who-we-are" },
@@ -13,6 +14,7 @@ const links = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -56,31 +58,35 @@ export default function Nav() {
         className="desktop-nav"
         style={{ display: "flex", gap: "2rem", listStyle: "none" }}
       >
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "0.76rem",
-                fontWeight: 500,
-                letterSpacing: "0.1em",
-                textDecoration: "none",
-                textTransform: "uppercase",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(event) =>
-                ((event.target as HTMLElement).style.color = "var(--accent)")
-              }
-              onMouseLeave={(event) =>
-                ((event.target as HTMLElement).style.color =
-                  "var(--text-muted)")
-              }
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
+        {links.map((link) => {
+          const isActive = pathname === link.href;
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                style={{
+                  color: isActive ? "var(--accent)" : "var(--text-muted)",
+                  fontSize: "0.76rem",
+                  fontWeight: isActive ? 600 : 500,
+                  letterSpacing: "0.1em",
+                  textDecoration: "none",
+                  textTransform: "uppercase",
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(event) =>
+                  ((event.target as HTMLElement).style.color = "var(--accent)")
+                }
+                onMouseLeave={(event) =>
+                  ((event.target as HTMLElement).style.color = isActive
+                    ? "var(--accent)"
+                    : "var(--text-muted)")
+                }
+              >
+                {link.label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
 
       <Link

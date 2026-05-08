@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         destination: "/pages/news-blog",
       },
       {
+        source: "/news-blog/:slug",
+        destination: "/pages/news-blog/:slug",
+      },
+      {
         source: "/contact",
         destination: "/pages/contact",
       },
