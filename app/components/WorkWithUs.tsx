@@ -85,7 +85,7 @@ export default function WorkWithUs() {
               Whether you need end-to-end project execution or flexible resourcing, we are ready to assist.
             </p>
             <Link
-              href="/pages/contact"
+              href="/contact"
               style={{
                 display: "inline-block",
                 background: "var(--accent)",

@@ -95,10 +95,10 @@ export default function Hero() {
             className="animate-fade-up delay-400"
             style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
           >
-            <HeroButton href="/pages/what-we-do" primary>
+            <HeroButton href="/what-we-do" primary>
               What We Do →
             </HeroButton>
-            <HeroButton href="/pages/who-we-are">Who We Are</HeroButton>
+            <HeroButton href="/who-we-are">Who We Are</HeroButton>
           </div>
         </div>
 

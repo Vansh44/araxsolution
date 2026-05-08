@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const links = [
-  { label: "Who We Are", href: "/pages/who-we-are" },
-  { label: "What We Do", href: "/pages/what-we-do" },
-  { label: "Work With Us", href: "/pages/work-with-us" },
-  { label: "News / Blog", href: "/pages/news-blog" },
-  // { label: "Contact", href: "/pages/contact" },
+  { label: "Who We Are", href: "/who-we-are" },
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Work With Us", href: "/work-with-us" },
+  { label: "News / Blog", href: "/news-blog" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
@@ -84,7 +84,7 @@ export default function Nav() {
       </ul>
 
       <Link
-        href="/pages/contact"
+        href="/contact"
         style={{
           background: "var(--accent)",
           borderRadius: "3px",
