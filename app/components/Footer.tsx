@@ -1,11 +1,11 @@
 "use client";
 
 const navLinks = [
-  { label: "Who We Are", href: "#who-we-are" },
-  { label: "What We Do", href: "#what-we-do" },
-  { label: "Work With Us", href: "#work-with-us" },
-  { label: "News / Blog", href: "#news-blog" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Who We Are", href: "who-we-are" },
+  { label: "What We Do", href: "what-we-do" },
+  { label: "Work With Us", href: "work-with-us" },
+  { label: "News / Blog", href: "news-blog" },
+  { label: "Contact Us", href: "contact" },
 ];
 
 const services = [
