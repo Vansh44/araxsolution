@@ -17,7 +17,9 @@ const contactItems = [
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -359,7 +361,14 @@ export default function Contact() {
   );
 }
 
-function Input({ label, name, type = "text", required = false }: any) {
+interface InputProps {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}
+
+function Input({ label, name, type = "text", required = false }: InputProps) {
   return (
     <div>
       <label
@@ -393,7 +402,14 @@ function Input({ label, name, type = "text", required = false }: any) {
   );
 }
 
-function Select({ label, name, required = false, children }: any) {
+interface SelectProps {
+  label: string;
+  name: string;
+  required?: boolean;
+  children: React.ReactNode;
+}
+
+function Select({ label, name, required = false, children }: SelectProps) {
   return (
     <div>
       <label
