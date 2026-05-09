@@ -201,7 +201,9 @@ export default function WorkWithUs() {
             </div>
 
             {/* Divider */}
-            <div style={{ height: "1px", background: "var(--accent-border)" }} />
+            <div
+              style={{ height: "1px", background: "var(--accent-border)" }}
+            />
 
             {/* Contact details */}
             <div
@@ -223,10 +225,22 @@ export default function WorkWithUs() {
               >
                 Reach us directly
               </p>
-              <p style={{ fontSize: "0.83rem", color: "var(--text-primary)", margin: 0 }}>
+              <p
+                style={{
+                  fontSize: "0.83rem",
+                  color: "var(--text-primary)",
+                  margin: 0,
+                }}
+              >
                 📞 0469 034 414
               </p>
-              <p style={{ fontSize: "0.83rem", color: "var(--text-primary)", margin: 0 }}>
+              <p
+                style={{
+                  fontSize: "0.83rem",
+                  color: "var(--text-primary)",
+                  margin: 0,
+                }}
+              >
                 ✉️ ashu@araxsolution.com
               </p>
             </div>

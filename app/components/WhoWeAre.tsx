@@ -182,7 +182,8 @@ export default function WhoWeAre() {
                     display: "flex",
                     flexDirection: "column",
                     gap: "1rem",
-                    transition: "background 0.2s, border-color 0.2s, transform 0.2s",
+                    transition:
+                      "background 0.2s, border-color 0.2s, transform 0.2s",
                   }}
                   onMouseEnter={(e) => {
                     const el = e.currentTarget as HTMLElement;
@@ -208,7 +209,11 @@ export default function WhoWeAre() {
                       flexShrink: 0,
                     }}
                   >
-                    <IconComponent size={24} color="var(--accent)" strokeWidth={1.5} />
+                    <IconComponent
+                      size={24}
+                      color="var(--accent)"
+                      strokeWidth={1.5}
+                    />
                   </div>
                   <div>
                     <p

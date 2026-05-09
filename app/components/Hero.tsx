@@ -1,7 +1,13 @@
 "use client";
 import { MapPin, Layers, LucideIcon } from "lucide-react";
 
-function StatCard({ label, icon: IconComponent }: { label: string; icon: LucideIcon }) {
+function StatCard({
+  label,
+  icon: IconComponent,
+}: {
+  label: string;
+  icon: LucideIcon;
+}) {
   return (
     <div
       style={{
@@ -116,9 +122,9 @@ export default function Hero() {
               maxWidth: 420,
             }}
           >
-            ARAX Solutions Trust helps clients simplify complex project, automation,
-            SCADA, control, and telemetry environments with practical
-            coordination, technical support, and reliable delivery.
+            ARAX Solutions Trust helps clients simplify complex project,
+            automation, SCADA, control, and telemetry environments with
+            practical coordination, technical support, and reliable delivery.
           </p>
 
           <div
@@ -133,67 +139,67 @@ export default function Hero() {
         </div>
 
         <div
-  className="animate-fade-up delay-300"
-  style={{
-    display: "grid",
-    gap: "1rem",
-    gridTemplateColumns: "1fr 1fr",
-  }}
->
-<StatCard
-  icon={MapPin}
-  label="Australian-based service provider with extended delivery capability"
-/>
-<StatCard
-  icon={Layers}
-  label="Supporting water, wastewater, power, and mining sectors"
-/>
-  <div
-    style={{
-      background: "var(--accent-dim)",
-      border: "1px solid var(--accent-border)",
-      borderRadius: "10px",
-      gridColumn: "span 2",
-      padding: "1.6rem",
-    }}
-  >
-    <div
-      style={{
-        color: "var(--accent)",
-        fontSize: "0.75rem",
-        fontWeight: 700,
-        letterSpacing: "0.16em",
-        marginBottom: "0.6rem",
-      }}
-    >
-      FOCUS
-    </div>
-    <div
-      style={{
-        color: "var(--white)",
-        fontFamily: "var(--font-display)",
-        fontSize: "1.8rem",
-        lineHeight: 1,
-        marginBottom: "0.4rem",
-      }}
-    >
-      Simplifying{" "}
-      <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
-        Complexity.
-      </span>
-    </div>
-    <div
-      style={{
-        color: "var(--text-muted)",
-        fontSize: "0.78rem",
-        lineHeight: 1.5,
-      }}
-    >
-      Project clarity · Operational continuity · High-quality results
-    </div>
-  </div>
-</div>
-</div>
+          className="animate-fade-up delay-300"
+          style={{
+            display: "grid",
+            gap: "1rem",
+            gridTemplateColumns: "1fr 1fr",
+          }}
+        >
+          <StatCard
+            icon={MapPin}
+            label="Australian-based service provider with extended delivery capability"
+          />
+          <StatCard
+            icon={Layers}
+            label="Supporting water, wastewater, power, and mining sectors"
+          />
+          <div
+            style={{
+              background: "var(--accent-dim)",
+              border: "1px solid var(--accent-border)",
+              borderRadius: "10px",
+              gridColumn: "span 2",
+              padding: "1.6rem",
+            }}
+          >
+            <div
+              style={{
+                color: "var(--accent)",
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                marginBottom: "0.6rem",
+              }}
+            >
+              FOCUS
+            </div>
+            <div
+              style={{
+                color: "var(--white)",
+                fontFamily: "var(--font-display)",
+                fontSize: "1.8rem",
+                lineHeight: 1,
+                marginBottom: "0.4rem",
+              }}
+            >
+              Simplifying{" "}
+              <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
+                Complexity.
+              </span>
+            </div>
+            <div
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.78rem",
+                lineHeight: 1.5,
+              }}
+            >
+              Project clarity · Operational continuity · High-quality results
+            </div>
+          </div>
+        </div>
+      </div>
 
       <style>{`
         @media (max-width: 860px) {
@@ -232,4 +238,3 @@ function HeroButton({
     </a>
   );
 }
-

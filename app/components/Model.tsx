@@ -195,7 +195,16 @@ function PillarCard({ num, icon: IconComponent, title, desc, points }: Pillar) {
       />
 
       {/* Points */}
-      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+      <ul
+        style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.5rem",
+        }}
+      >
         {points.map((pt) => (
           <li
             key={pt}

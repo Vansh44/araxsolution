@@ -20,26 +20,22 @@ const rows: Row[] = [
   {
     icon: Users,
     problem: "Skills & Technical Resource Gaps",
-    solution:
-      "Integrated project management with built-in capability transfer",
+    solution: "Integrated project management with built-in capability transfer",
   },
   {
     icon: MessageSquareWarning,
     problem: "Communication Breakdowns Across Teams",
-    solution:
-      "Single coordination layer for alignment and accountability",
+    solution: "Single coordination layer for alignment and accountability",
   },
   {
     icon: GitBranch,
     problem: "Delays from Complex Dependencies",
-    solution:
-      "Proactive schedule, risk, and dependency management",
+    solution: "Proactive schedule, risk, and dependency management",
   },
   {
     icon: Layers,
     problem: "Fragmented Industrial Systems",
-    solution:
-      "Integration of SCADA, telemetry, and control solutions",
+    solution: "Integration of SCADA, telemetry, and control solutions",
   },
 ];
 
@@ -186,7 +182,11 @@ export default function Challenges() {
                       placeItems: "center",
                     }}
                   >
-                    <ArrowRight size={13} color="var(--accent)" strokeWidth={2} />
+                    <ArrowRight
+                      size={13}
+                      color="var(--accent)"
+                      strokeWidth={2}
+                    />
                   </div>
                 </div>
 
