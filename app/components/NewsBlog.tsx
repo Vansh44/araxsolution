@@ -22,7 +22,7 @@ export default function NewsBlog() {
           }}
         >
           <div>
-            <Eyebrow>News / Blog</Eyebrow>
+            <Eyebrow>News / Bloggg</Eyebrow>
             <h2
               style={{
                 color: "var(--white)",
@@ -87,15 +87,28 @@ export default function NewsBlog() {
                 el.style.transform = "translateY(0)";
               }}
             >
-              <div style={{ position: "relative", width: "100%", height: "200px" }}>
+              <div
+                style={{ position: "relative", width: "100%", height: "200px" }}
+              >
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  style={{ objectFit: "cover", borderBottom: "1px solid var(--border)" }}
+                  sizes="(max-width: 680px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  style={{
+                    objectFit: "cover",
+                    borderBottom: "1px solid var(--border)",
+                  }}
                 />
               </div>
-              <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", flexGrow: 1 }}>
+              <div
+                style={{
+                  padding: "1.5rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  flexGrow: 1,
+                }}
+              >
                 <span
                   style={{
                     color: "var(--text-faint)",

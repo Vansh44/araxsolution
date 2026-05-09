@@ -27,7 +27,10 @@ const sectors = [
 
 export default function WhatWeDo() {
   return (
-    <section id="what-we-do" style={{ padding: "5rem 3rem", background: "var(--navy)" }}>
+    <section
+      id="what-we-do"
+      style={{ padding: "5rem 3rem", background: "var(--navy)" }}
+    >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
         <Eyebrow>Our Services</Eyebrow>
         <div
