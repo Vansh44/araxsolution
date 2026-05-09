@@ -4,7 +4,13 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
-  title: "ARAX Solutions Trust - Simplifying Complexity. Delivering Results.",
+  metadataBase: new URL("https://araxsolution.com"),
+
+  title: {
+    default: "ARAX Solution - Simplifying Complexity. Delivering Results.",
+    template: "%s | ARAX Solution",
+  },
+
   description:
     "Australia-led project management, automation, SCADA, control systems, and technical support engagements. Structured delivery, scalable execution.",
 };

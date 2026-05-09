@@ -9,17 +9,16 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "five-ways-improve-scada-security",
+    title: "Five Ways to Improve SCADA Security for Critical Infrastructure",
+    date: "May 2026",
+    excerpt:
+      "Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
+    image: "/images/blog/blog1.png",
+    ERT: "6 mins read",
 
-{
-  slug: "five-ways-improve-scada-security",
-  title: "Five Ways to Improve SCADA Security for Critical Infrastructure",
-  date: "May 2026",
-  excerpt:
-    "Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
-  image: "/images/blog/blog1.png",
-  ERT: "6 mins read",
-
-  content: `
+    content: `
 <h2>Understanding the Growing Threat Landscape</h2>
 <p>In light of increasing cyberattacks targeting industrial control systems, securing SCADA systems has become more critical than ever. Industrial facilities rely heavily on interconnected automation environments, and attackers continue to exploit weak points in legacy architectures and poorly managed networks.</p>
 
@@ -81,17 +80,17 @@ export const blogPosts: BlogPost[] = [
 <h2>Final Thoughts</h2>
 <p>Cybersecurity in industrial automation is no longer optional. Organizations must move beyond outdated assumptions and implement layered, continuously evolving security strategies. By combining proper architecture, disciplined operational practices, and regular assessments, SCADA systems can remain resilient against modern cyber threats.</p>
   `,
-},
-{
-  slug: "modern-scada-safety-relevance-convenience",
-  title: "Modern SCADA: Ensuring Safety, Relevance and Convenience",
-  date: "June 2025",
-  excerpt:
-    "How modern SCADA platforms are evolving beyond monitoring to enable secure, data-driven industrial operations and intelligent decision-making.",
-  image: "/images/blog/blog2.png",
-  ERT: "4 mins read",
+  },
+  {
+    slug: "modern-scada-safety-relevance-convenience",
+    title: "Modern SCADA: Ensuring Safety, Relevance and Convenience",
+    date: "June 2025",
+    excerpt:
+      "How modern SCADA platforms are evolving beyond monitoring to enable secure, data-driven industrial operations and intelligent decision-making.",
+    image: "/images/blog/blog2.png",
+    ERT: "4 mins read",
 
-  content: `
+    content: `
 <h2>The Evolution of Modern SCADA</h2>
 <p>Modern SCADA systems are no longer limited to simple process monitoring and alarm management. Today’s industrial environments depend on SCADA platforms to collect, organize, and distribute operational data that powers business intelligence, optimization strategies, and predictive decision-making.</p>
 
@@ -142,17 +141,18 @@ export const blogPosts: BlogPost[] = [
 
 <p>The future of SCADA lies in platforms that ensure operational data remains safe, relevant, shareable, and actionable across the entire enterprise ecosystem.</p>
   `,
-},
-{
-  slug: "cloudifying-control-systems-digital-twins",
-  title: "Cloudifying Control Systems: Enabling the Next Generation of Digital Twins",
-  date: "May 2026",
-  excerpt:
-    "Understanding how cloud-connected control systems are transforming industrial automation through real-time analytics and digital twin technology.",
-  image: "/images/blog/blog3.png",
-  ERT: "8 mins read",
+  },
+  {
+    slug: "cloudifying-control-systems-digital-twins",
+    title:
+      "Cloudifying Control Systems: Enabling the Next Generation of Digital Twins",
+    date: "May 2026",
+    excerpt:
+      "Understanding how cloud-connected control systems are transforming industrial automation through real-time analytics and digital twin technology.",
+    image: "/images/blog/blog3.png",
+    ERT: "8 mins read",
 
-  content: `
+    content: `
 <h2>The Rise of Cloudified Industrial Automation</h2>
 <p>The convergence of Operational Technology (OT) and Information Technology (IT) is transforming industrial automation. One of the most significant developments in this evolution is the cloudification of control systems.</p>
 
@@ -232,17 +232,17 @@ export const blogPosts: BlogPost[] = [
 
 <p>Digital twins and cloud-native automation architectures are expected to become foundational technologies for the next generation of industrial infrastructure.</p>
   `,
-},
-{
-  slug: "investing-in-scada-industrial-future",
-  title: "Investing in SCADA for a Bright Industrial Future",
-  date: "May 2026",
-  excerpt:
-    "Why strategic investment in SCADA systems and operational technologies is essential for long-term industrial growth and competitiveness.",
-  image: "/images/blog/blog4.png",
-  ERT: "5 mins read",
+  },
+  {
+    slug: "investing-in-scada-industrial-future",
+    title: "Investing in SCADA for a Bright Industrial Future",
+    date: "May 2026",
+    excerpt:
+      "Why strategic investment in SCADA systems and operational technologies is essential for long-term industrial growth and competitiveness.",
+    image: "/images/blog/blog4.png",
+    ERT: "5 mins read",
 
-  content: `
+    content: `
 <h2>The Growing Importance of Real-Time Industrial Data</h2>
 <p>Modern industrial operations increasingly rely on real-time information to improve efficiency, reliability, and profitability. SCADA systems remain at the center of this transformation by collecting operational data and enabling communication between control systems and enterprise applications.</p>
 
@@ -313,8 +313,5 @@ export const blogPosts: BlogPost[] = [
 <h2>Final Thoughts</h2>
 <p>Investing in SCADA is ultimately an investment in operational resilience, business agility, and future competitiveness. Organizations that modernize their operational technology infrastructure today will be better positioned to adapt to the rapidly evolving industrial landscape of tomorrow.</p>
   `,
-}
-
-
+  },
 ];
-  

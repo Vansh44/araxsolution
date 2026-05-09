@@ -16,6 +16,7 @@ blog5.png
 4. Paste it into ChatGPT
 
 5. Replace:
+
 - [IMAGE_NAME]
 - [DATE]
 - [BLOG CONTENT]
@@ -29,6 +30,7 @@ blog5.png
 Convert the following blog into this exact JavaScript object structure.
 
 IMPORTANT RULES:
+
 - Return ONLY code
 - No explanations
 - No markdown formatting
@@ -40,6 +42,7 @@ IMPORTANT RULES:
 - Convert content into proper HTML
 
 Allowed HTML tags:
+
 <h2>
 <p>
 <ul>
@@ -56,14 +59,14 @@ Date format example:
 The structure MUST be exactly like this:
 
 {
-  slug: "",
-  title: "",
-  date: "",
-  excerpt: "",
-  image: "",
-  ERT: "",
+slug: "",
+title: "",
+date: "",
+excerpt: "",
+image: "",
+ERT: "",
 
-  content: `
+content: `
   `
 }
 
@@ -81,15 +84,16 @@ BLOG CONTENT:
 # EXAMPLE OUTPUT FORMAT
 
 {
-  slug: "five-ways-improve-scada-security",
-  title: "Five Ways to Improve SCADA Security for Critical Infrastructure",
-  date: "May 2026",
-  excerpt:
-    "Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
-  image: "/images/blog/blog1.png",
-  ERT: "6 mins read",
+slug: "five-ways-improve-scada-security",
+title: "Five Ways to Improve SCADA Security for Critical Infrastructure",
+date: "May 2026",
+excerpt:
+"Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
+image: "/images/blog/blog1.png",
+ERT: "6 mins read",
 
-  content: `
+content: `
+
 <h2>Understanding the Growing Threat Landscape</h2>
 
 <p>In light of increasing cyberattacks targeting industrial control systems, securing SCADA systems has become more critical than ever.</p>
