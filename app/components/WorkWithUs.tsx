@@ -82,7 +82,8 @@ export default function WorkWithUs() {
                 marginBottom: "2rem",
               }}
             >
-              Whether you need end-to-end project execution or flexible resourcing, we are ready to assist.
+              Whether you need end-to-end project execution or flexible
+              resourcing, we are ready to assist.
             </p>
             <Link
               href="/contact"
@@ -99,8 +100,12 @@ export default function WorkWithUs() {
                 textTransform: "uppercase",
                 transition: "opacity 0.2s",
               }}
-              onMouseEnter={(e) => ((e.target as HTMLElement).style.opacity = "0.9")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.opacity = "1")}
+              onMouseEnter={(e) =>
+                ((e.target as HTMLElement).style.opacity = "0.9")
+              }
+              onMouseLeave={(e) =>
+                ((e.target as HTMLElement).style.opacity = "1")
+              }
             >
               Tell us about your project →
             </Link>

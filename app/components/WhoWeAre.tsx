@@ -15,7 +15,6 @@ export default function WhoWeAre() {
   return (
     <section style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}>
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        
         {/* About Section */}
         <div
           className="who-about"

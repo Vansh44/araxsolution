@@ -97,6 +97,8 @@ export default async function BlogPostPage({
             src={post.image}
             alt={post.title}
             fill
+            priority
+            sizes="(max-width: 800px) 100vw, 800px"
             style={{ objectFit: "cover" }}
           />
         </div>

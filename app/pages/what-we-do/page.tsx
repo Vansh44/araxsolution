@@ -5,9 +5,7 @@ import Challenges from "../../components/Challenges";
 export default function WhatWeDoPage() {
   return (
     <main>
-      <PageHero
-        title="End-to-end capability across your most critical systems."
-      />
+      <PageHero title="End-to-end capability across your most critical systems." />
       <WhatWeDo />
       <Challenges />
     </main>

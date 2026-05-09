@@ -3,28 +3,55 @@
 import React, { useState } from "react";
 
 const contactItems = [
-  { label: "Legal entity", value: "ARAX Holdings Pty Ltd ATF ARAX Solutions Trust" },
+  {
+    label: "Legal entity",
+    value: "ARAX Holdings Pty Ltd ATF ARAX Solutions Trust",
+  },
   { label: "ABN", value: "72 524 382 619" },
-  { label: "Focus", value: "Project management, automation, SCADA, control, and telemetry support" },
+  {
+    label: "Focus",
+    value:
+      "Project management, automation, SCADA, control, and telemetry support",
+  },
 ];
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => {
-      alert("Thank you! Your message has been received.");
+    setSubmitStatus("idle");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) throw new Error("Submission failed");
+
+      setSubmitStatus("success");
+      form.reset();
+    } catch {
+      setSubmitStatus("error");
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (
-    <section id="contact" style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}>
+    <section
+      id="contact"
+      style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}
+    >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        
         <div style={{ marginBottom: "4rem" }}>
           <Eyebrow>Contact Us</Eyebrow>
           <h2
@@ -70,23 +97,53 @@ export default function Contact() {
               padding: "2.5rem",
             }}
           >
-            <div style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "1fr 1fr", marginBottom: "1.5rem" }} className="form-row">
+            <div
+              style={{
+                display: "grid",
+                gap: "1.5rem",
+                gridTemplateColumns: "1fr 1fr",
+                marginBottom: "1.5rem",
+              }}
+              className="form-row"
+            >
               <Input label="Full Name *" name="name" required />
               <Input label="Work Email *" name="email" type="email" required />
             </div>
 
-            <div style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "1fr 1fr", marginBottom: "1.5rem" }} className="form-row">
+            <div
+              style={{
+                display: "grid",
+                gap: "1.5rem",
+                gridTemplateColumns: "1fr 1fr",
+                marginBottom: "1.5rem",
+              }}
+              className="form-row"
+            >
               <Input label="Company / Organisation *" name="company" required />
               <Input label="Job Title / Role *" name="jobTitle" required />
             </div>
 
-            <div style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "1fr 1fr", marginBottom: "1.5rem" }} className="form-row">
+            <div
+              style={{
+                display: "grid",
+                gap: "1.5rem",
+                gridTemplateColumns: "1fr 1fr",
+                marginBottom: "1.5rem",
+              }}
+              className="form-row"
+            >
               <Input label="Country / Region *" name="country" required />
               <Input label="Phone Number (Optional)" name="phone" type="tel" />
             </div>
 
-            <hr style={{ border: "none", borderTop: "1px solid var(--border)", margin: "2rem 0" }} />
-            
+            <hr
+              style={{
+                border: "none",
+                borderTop: "1px solid var(--border)",
+                margin: "2rem 0",
+              }}
+            />
+
             <div style={{ marginBottom: "1.5rem" }}>
               <Select label="Reason for Contact *" name="reason" required>
                 <option value="">Select a reason...</option>
@@ -99,7 +156,15 @@ export default function Contact() {
               </Select>
             </div>
 
-            <div style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "1fr 1fr", marginBottom: "1.5rem" }} className="form-row">
+            <div
+              style={{
+                display: "grid",
+                gap: "1.5rem",
+                gridTemplateColumns: "1fr 1fr",
+                marginBottom: "1.5rem",
+              }}
+              className="form-row"
+            >
               <Select label="Industry / Sector *" name="industry" required>
                 <option value="">Select industry...</option>
                 <option value="water">Water & Wastewater</option>
@@ -126,7 +191,14 @@ export default function Contact() {
             </div>
 
             <div style={{ marginBottom: "2rem" }}>
-              <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+              <label
+                style={{
+                  display: "block",
+                  color: "var(--text-primary)",
+                  fontSize: "0.85rem",
+                  marginBottom: "0.5rem",
+                }}
+              >
                 Message / Additional Details
               </label>
               <textarea
@@ -168,10 +240,39 @@ export default function Contact() {
             >
               {isSubmitting ? "Sending..." : "Submit Inquiry"}
             </button>
+
+            {submitStatus === "success" && (
+              <p
+                style={{
+                  color: "#22c55e",
+                  fontSize: "0.9rem",
+                  fontWeight: 600,
+                  marginTop: "1rem",
+                  textAlign: "center",
+                }}
+              >
+                ✓ Thank you! Your inquiry has been received.
+              </p>
+            )}
+            {submitStatus === "error" && (
+              <p
+                style={{
+                  color: "#ef4444",
+                  fontSize: "0.9rem",
+                  fontWeight: 600,
+                  marginTop: "1rem",
+                  textAlign: "center",
+                }}
+              >
+                Something went wrong. Please try again or email us directly.
+              </p>
+            )}
           </form>
 
           {/* Details Sidebar */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}
+          >
             <div
               style={{
                 background: "rgba(255,255,255,0.025)",
@@ -212,10 +313,34 @@ export default function Contact() {
                 </div>
               ))}
             </div>
-            <div style={{ padding: "1rem 1.5rem", background: "var(--accent-dim)", border: "1px solid var(--accent-border)", borderRadius: "10px" }}>
-              <p style={{ color: "var(--accent)", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.4rem" }}>Why Work Email?</p>
-              <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", lineHeight: 1.5 }}>
-                We ask for your professional email to ensure we route your inquiry to the right specialist immediately, saving time for everyone.
+            <div
+              style={{
+                padding: "1rem 1.5rem",
+                background: "var(--accent-dim)",
+                border: "1px solid var(--accent-border)",
+                borderRadius: "10px",
+              }}
+            >
+              <p
+                style={{
+                  color: "var(--accent)",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  marginBottom: "0.4rem",
+                }}
+              >
+                Why Work Email?
+              </p>
+              <p
+                style={{
+                  color: "var(--text-muted)",
+                  fontSize: "0.8rem",
+                  lineHeight: 1.5,
+                }}
+              >
+                We ask for your professional email to ensure we route your
+                inquiry to the right specialist immediately, saving time for
+                everyone.
               </p>
             </div>
           </div>
@@ -237,7 +362,14 @@ export default function Contact() {
 function Input({ label, name, type = "text", required = false }: any) {
   return (
     <div>
-      <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+      <label
+        style={{
+          display: "block",
+          color: "var(--text-primary)",
+          fontSize: "0.85rem",
+          marginBottom: "0.5rem",
+        }}
+      >
         {label}
       </label>
       <input
@@ -264,7 +396,14 @@ function Input({ label, name, type = "text", required = false }: any) {
 function Select({ label, name, required = false, children }: any) {
   return (
     <div>
-      <label style={{ display: "block", color: "var(--text-primary)", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+      <label
+        style={{
+          display: "block",
+          color: "var(--text-primary)",
+          fontSize: "0.85rem",
+          marginBottom: "0.5rem",
+        }}
+      >
         {label}
       </label>
       <select
