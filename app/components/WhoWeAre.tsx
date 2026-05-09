@@ -21,32 +21,32 @@ const values: Value[] = [
   {
     icon: Shield,
     title: "Integrity",
-    desc: "We conduct our business with professionalism, honesty, and accountability, always acting in the best interests of our clients.",
+    desc: "Professionalism, honesty, and accountability in every engagement.",
   },
   {
     icon: Star,
     title: "Excellence",
-    desc: "Committed to the highest standards, ensuring quality, consistency, and continuous improvement to maximise client value.",
+    desc: "Highest standards of quality and continuous improvement.",
   },
   {
     icon: Handshake,
     title: "Reliability",
-    desc: "Dependable, responsive, and timely — consistently meeting commitments and exceeding client expectations.",
+    desc: "Dependable, responsive, and consistently on time.",
   },
   {
     icon: Lightbulb,
     title: "Innovation",
-    desc: "We embrace modern technologies and forward-thinking approaches to deliver smarter, more efficient solutions.",
+    desc: "Modern technologies for smarter, efficient solutions.",
   },
   {
     icon: Link2,
     title: "Collaboration",
-    desc: "We work as a true partner — understanding client needs, aligning with their goals, and contributing to their success.",
+    desc: "True partnership aligned with your goals and success.",
   },
   {
     icon: Target,
     title: "Customer Focus",
-    desc: "Proactive, responsive, and solution-oriented — ensuring our services deliver measurable value for money.",
+    desc: "Solution-oriented service delivering measurable value.",
   },
 ];
 
@@ -84,11 +84,9 @@ export default function WhoWeAre() {
                 lineHeight: 1.8,
               }}
             >
-              Operated by ARAX Holdings Pty Ltd as Trustee, we specialise in
-              project management, automation, and technical support for SCADA,
-              control, and telemetry systems. Based in Springfield Lakes,
-              Queensland, we serve clients across water & wastewater, power &
-              renewables, and mining sectors.
+              We specialise in project management, automation, and technical
+              support for SCADA, control, and telemetry systems — serving
+              clients across water, power, and mining sectors from Queensland.
             </p>
           </div>
 

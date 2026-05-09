@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   MapPin,
   Plug,
-  BookOpen,
   ShieldCheck,
   ArrowRight,
   LucideIcon,
@@ -21,22 +20,17 @@ const whyArax: WhyItem[] = [
   {
     icon: MapPin,
     title: "Local Accountability",
-    desc: "Australia-led engagement with clear ownership and decision-making at every stage.",
+    desc: "Australia-led engagement with clear ownership at every stage.",
   },
   {
     icon: Plug,
     title: "Rapid Integration",
-    desc: "We embed quickly into your environment with minimal onboarding overhead.",
-  },
-  {
-    icon: BookOpen,
-    title: "Built-In Knowledge Transfer",
-    desc: "Structured documentation and handover built into every engagement from day one.",
+    desc: "Embed quickly with minimal onboarding overhead.",
   },
   {
     icon: ShieldCheck,
     title: "Safety, Compliance & Quality",
-    desc: "A strong focus on standards, governance, and doing things right the first time.",
+    desc: "Strong focus on standards, governance, and getting it right.",
   },
 ];
 

@@ -1,4 +1,34 @@
 "use client";
+import { MapPin, Layers, LucideIcon } from "lucide-react";
+
+function StatCard({ label, icon: IconComponent }: { label: string; icon: LucideIcon }) {
+  return (
+    <div
+      style={{
+        background: "rgba(255,255,255,0.03)",
+        border: "1px solid var(--border)",
+        borderTop: "2px solid var(--accent)",
+        borderRadius: "10px",
+        padding: "1.4rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: "0.75rem",
+      }}
+    >
+      <IconComponent size={18} color="var(--accent)" strokeWidth={1.5} />
+      <p
+        style={{
+          color: "var(--text-primary)",
+          fontSize: "0.82rem",
+          lineHeight: 1.6,
+          margin: 0,
+        }}
+      >
+        {label}
+      </p>
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
@@ -86,7 +116,7 @@ export default function Hero() {
               maxWidth: 420,
             }}
           >
-            ARAX Solution helps clients simplify complex project, automation,
+            ARAX Solutions Trust helps clients simplify complex project, automation,
             SCADA, control, and telemetry environments with practical
             coordination, technical support, and reliable delivery.
           </p>
@@ -103,69 +133,67 @@ export default function Hero() {
         </div>
 
         <div
-          className="animate-fade-up delay-300"
-          style={{
-            display: "grid",
-            gap: "1rem",
-            gridTemplateColumns: "1fr 1fr",
-          }}
-        >
-          <StatCard
-            icon="AU"
-            label="Australian-based service provider"
-            num="100%"
-          />
-          <StatCard
-            icon="IN"
-            label="Water, wastewater, power, and mining sectors"
-            num="4"
-          />
-          <div
-            style={{
-              background: "var(--accent-dim)",
-              border: "1px solid var(--accent-border)",
-              borderRadius: "10px",
-              gridColumn: "span 2",
-              padding: "1.6rem",
-            }}
-          >
-            <div
-              style={{
-                color: "var(--accent)",
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                marginBottom: "0.6rem",
-              }}
-            >
-              FOCUS
-            </div>
-            <div
-              style={{
-                color: "var(--white)",
-                fontFamily: "var(--font-display)",
-                fontSize: "1.8rem",
-                lineHeight: 1,
-                marginBottom: "0.4rem",
-              }}
-            >
-              Simplifying{" "}
-              <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
-                Complexity.
-              </span>
-            </div>
-            <div
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "0.78rem",
-                lineHeight: 1.5,
-              }}
-            >
-              Project clarity · Operational continuity · High-quality results
-            </div>
-          </div>
-        </div>
-      </div>
+  className="animate-fade-up delay-300"
+  style={{
+    display: "grid",
+    gap: "1rem",
+    gridTemplateColumns: "1fr 1fr",
+  }}
+>
+<StatCard
+  icon={MapPin}
+  label="Australian-based service provider with extended delivery capability"
+/>
+<StatCard
+  icon={Layers}
+  label="Supporting water, wastewater, power, and mining sectors"
+/>
+  <div
+    style={{
+      background: "var(--accent-dim)",
+      border: "1px solid var(--accent-border)",
+      borderRadius: "10px",
+      gridColumn: "span 2",
+      padding: "1.6rem",
+    }}
+  >
+    <div
+      style={{
+        color: "var(--accent)",
+        fontSize: "0.75rem",
+        fontWeight: 700,
+        letterSpacing: "0.16em",
+        marginBottom: "0.6rem",
+      }}
+    >
+      FOCUS
+    </div>
+    <div
+      style={{
+        color: "var(--white)",
+        fontFamily: "var(--font-display)",
+        fontSize: "1.8rem",
+        lineHeight: 1,
+        marginBottom: "0.4rem",
+      }}
+    >
+      Simplifying{" "}
+      <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
+        Complexity.
+      </span>
+    </div>
+    <div
+      style={{
+        color: "var(--text-muted)",
+        fontSize: "0.78rem",
+        lineHeight: 1.5,
+      }}
+    >
+      Project clarity · Operational continuity · High-quality results
+    </div>
+  </div>
+</div>
+</div>
 
       <style>{`
         @media (max-width: 860px) {
@@ -205,55 +233,3 @@ function HeroButton({
   );
 }
 
-function StatCard({
-  icon,
-  label,
-  num,
-}: {
-  icon: string;
-  label: string;
-  num: string;
-}) {
-  return (
-    <div
-      style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid var(--border)",
-        borderRadius: "10px",
-        padding: "1.4rem",
-      }}
-    >
-      <div
-        style={{
-          color: "var(--accent)",
-          fontSize: "0.72rem",
-          fontWeight: 700,
-          letterSpacing: "0.14em",
-          marginBottom: "0.7rem",
-        }}
-      >
-        {icon}
-      </div>
-      <div
-        style={{
-          color: "var(--white)",
-          fontFamily: "var(--font-display)",
-          fontSize: "1.65rem",
-          lineHeight: 1,
-          marginBottom: "0.5rem",
-        }}
-      >
-        {num}
-      </div>
-      <p
-        style={{
-          color: "var(--text-muted)",
-          fontSize: "0.78rem",
-          lineHeight: 1.5,
-        }}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}

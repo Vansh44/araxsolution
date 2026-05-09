@@ -6,8 +6,6 @@ import {
   MessageSquareWarning,
   GitBranch,
   Layers,
-  BarChart2,
-  GraduationCap,
   ArrowRight,
   LucideIcon,
 } from "lucide-react";
@@ -23,37 +21,25 @@ const rows: Row[] = [
     icon: Users,
     problem: "Skills & Technical Resource Gaps",
     solution:
-      "Integrated project management and technical oversight with built-in capability transfer",
+      "Integrated project management with built-in capability transfer",
   },
   {
     icon: MessageSquareWarning,
     problem: "Communication Breakdowns Across Teams",
     solution:
-      "A single coordination layer ensuring alignment, accountability, and smooth execution",
+      "Single coordination layer for alignment and accountability",
   },
   {
     icon: GitBranch,
     problem: "Delays from Complex Dependencies",
     solution:
-      "Structured governance with proactive schedule, risk, and dependency management",
+      "Proactive schedule, risk, and dependency management",
   },
   {
     icon: Layers,
     problem: "Fragmented Industrial Systems",
     solution:
-      "Alignment and integration of SCADA, telemetry, and control solutions",
-  },
-  {
-    icon: BarChart2,
-    problem: "Poor Visibility & Reporting",
-    solution:
-      "Continuous validation and alignment of drawings, schematics, and system status",
-  },
-  {
-    icon: GraduationCap,
-    problem: "Limited Internal Capability",
-    solution:
-      "Training, documentation, and structured knowledge transfer for long-term sustainability",
+      "Integration of SCADA, telemetry, and control solutions",
   },
 ];
 
@@ -62,7 +48,7 @@ export default function Challenges() {
     <section
       id="challenges"
       style={{
-        padding: "7rem 3rem",
+        padding: "5rem 3rem",
         background: "var(--navy-mid)",
       }}
     >

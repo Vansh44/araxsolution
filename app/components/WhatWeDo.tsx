@@ -33,17 +33,15 @@ const services: Service[] = [
       "Planning, scheduling & progress tracking",
       "Risk, issue & change management",
       "Vendor & subcontractor coordination",
-      "Stakeholder communication & reporting",
     ],
   },
   {
     icon: Wrench,
     title: "Maintenance & Operational Support",
-    desc: "SCADA and control systems support keeping your operations running.",
+    desc: "Keeping your SCADA and control systems running smoothly.",
     points: [
       "Maintenance coordination & field support",
       "Incident tracking & resolution",
-      "Asset & performance reporting",
       "Power BI, Excel & SCADA dashboards",
     ],
   },
@@ -54,18 +52,16 @@ const services: Service[] = [
     points: [
       "Document control & records management",
       "Compliance tracking & governance",
-      "Invoice & timesheet administration",
       "Project documentation preparation",
     ],
   },
   {
     icon: Zap,
     title: "Automation & Process Improvement",
-    desc: "Smarter workflows and system enhancements for lasting efficiency.",
+    desc: "Smarter workflows and system enhancements for efficiency.",
     points: [
       "Workflow automation development",
       "Process optimisation & efficiency",
-      "System enhancement coordination",
       "Integration & upgrade support",
     ],
   },

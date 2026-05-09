@@ -50,7 +50,7 @@ export default function Nav() {
             color: "var(--white)",
           }}
         >
-          ARAX <span style={{ color: "var(--accent)" }}>Solutions</span>
+          ARAX <span style={{ color: "var(--accent)" }}>Solutions</span> Trust
         </span>
       </Link>
 

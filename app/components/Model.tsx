@@ -16,23 +16,21 @@ const pillars: Pillar[] = [
     num: "01",
     icon: MapPin,
     title: "Australia-Led Client Engagement",
-    desc: "All client engagement, decision-making, and accountability are led from Australia — ensuring direct access to experienced professionals who understand your operational environment.",
+    desc: "Direct access to experienced professionals who understand your operational environment.",
     points: [
       "Client relationship management & communication",
       "Project governance and reporting",
       "Technical oversight and solution alignment",
-      "Quality assurance and delivery validation",
     ],
   },
   {
     num: "02",
     icon: Globe,
     title: "Extended Delivery Capability",
-    desc: "Scalable support for defined non-critical and repeatable tasks, enhancing efficiency without compromising governance or quality.",
+    desc: "Scalable support for repeatable tasks without compromising governance.",
     points: [
       "Documentation and administrative support",
       "Data processing and reporting assistance",
-      "Drafting and formatting technical outputs",
       "Automation and workflow development support",
     ],
   },
@@ -40,19 +38,18 @@ const pillars: Pillar[] = [
     num: "03",
     icon: ShieldCheck,
     title: "Governance & Quality Assurance",
-    desc: "A structured framework ensures all deliverables meet required standards for quality, accuracy, and compliance across every engagement.",
+    desc: "Structured frameworks ensuring quality, accuracy, and compliance.",
     points: [
       "Australia-based final validation of all outputs",
       "Defined QA checkpoints throughout delivery",
       "Standardized templates and delivery processes",
-      "Risk and issue management embedded in delivery",
     ],
   },
 ];
 
 export default function Model() {
   return (
-    <section id="model" style={{ padding: "7rem 3rem" }}>
+    <section id="model" style={{ padding: "5rem 3rem" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <Eyebrow>Delivery Model Structure</Eyebrow>
         <h2
