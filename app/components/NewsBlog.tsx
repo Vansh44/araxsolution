@@ -22,7 +22,7 @@ export default function NewsBlog() {
           }}
         >
           <div>
-            <Eyebrow>News / Blog</Eyebrow>
+            <Eyebrow>News / Bloggg</Eyebrow>
             <h2
               style={{
                 color: "var(--white)",
