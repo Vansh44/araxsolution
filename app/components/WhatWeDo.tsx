@@ -77,7 +77,7 @@ export default function WhatWeDo() {
   return (
     <section
       id="what-we-do"
-      style={{ padding: "5rem 3rem", background: "var(--navy)" }}
+      style={{ padding: "5rem 3rem", background: "var(--navy-mid)" }}
     >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
         <Eyebrow>Our Services</Eyebrow>

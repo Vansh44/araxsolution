@@ -38,7 +38,7 @@ export default function WorkWithUs() {
   return (
     <section
       id="work-with-us"
-      style={{ background: "var(--navy-mid)", padding: "5rem 3rem" }}
+      style={{ background: "var(--navy)", padding: "5rem 3rem" }}
     >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
         <div

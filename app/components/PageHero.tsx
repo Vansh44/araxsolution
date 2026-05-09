@@ -11,7 +11,7 @@ export default function PageHero({ title, subtitle }: PageHeroProps) {
   return (
     <section
       style={{
-        padding: "10rem 3rem 5rem",
+        padding: "5rem 3rem 3rem",
         background: "var(--navy)",
         position: "relative",
         overflow: "hidden",
