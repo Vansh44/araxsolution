@@ -22,7 +22,7 @@ export default function NewsBlog() {
           }}
         >
           <div>
-            <Eyebrow>News / Bloggg</Eyebrow>
+            <Eyebrow>News / Blog</Eyebrow>
             <h2
               style={{
                 color: "var(--white)",
@@ -141,6 +141,17 @@ export default function NewsBlog() {
                   }}
                 >
                   {post.excerpt}
+                </p>
+                <p
+                  style={{
+                    color: "var(--text-muted)",
+                    flexGrow: 1,
+                    fontSize: "0.85rem",
+                    lineHeight: 1.65,
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  {post.ERT}
                 </p>
                 <Link
                   href={`/news-blog/${post.slug}`}
