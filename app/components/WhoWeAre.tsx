@@ -1,14 +1,53 @@
 "use client";
 
 import React from "react";
+import {
+  Shield,
+  Star,
+  Handshake,
+  Lightbulb,
+  Link2,
+  Target,
+  LucideIcon,
+} from "lucide-react";
 
-const values = [
-  { icon: "🛡️", title: "Integrity" },
-  { icon: "⭐", title: "Excellence" },
-  { icon: "🤝", title: "Reliability" },
-  { icon: "💡", title: "Innovation" },
-  { icon: "🔗", title: "Collaboration" },
-  { icon: "🎯", title: "Customer Focus" },
+interface Value {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+}
+
+const values: Value[] = [
+  {
+    icon: Shield,
+    title: "Integrity",
+    desc: "We conduct our business with professionalism, honesty, and accountability, always acting in the best interests of our clients.",
+  },
+  {
+    icon: Star,
+    title: "Excellence",
+    desc: "Committed to the highest standards, ensuring quality, consistency, and continuous improvement to maximise client value.",
+  },
+  {
+    icon: Handshake,
+    title: "Reliability",
+    desc: "Dependable, responsive, and timely — consistently meeting commitments and exceeding client expectations.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Innovation",
+    desc: "We embrace modern technologies and forward-thinking approaches to deliver smarter, more efficient solutions.",
+  },
+  {
+    icon: Link2,
+    title: "Collaboration",
+    desc: "We work as a true partner — understanding client needs, aligning with their goals, and contributing to their success.",
+  },
+  {
+    icon: Target,
+    title: "Customer Focus",
+    desc: "Proactive, responsive, and solution-oriented — ensuring our services deliver measurable value for money.",
+  },
 ];
 
 export default function WhoWeAre() {
@@ -53,13 +92,7 @@ export default function WhoWeAre() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gap: "1.5rem",
-            }}
-          >
-            {/* Mission & Vision */}
+          <div style={{ display: "grid", gap: "1.5rem" }}>
             <div
               style={{
                 background: "rgba(255,255,255,0.025)",
@@ -138,40 +171,72 @@ export default function WhoWeAre() {
               gap: "1.2rem",
             }}
           >
-            {values.map((v) => (
-              <div
-                key={v.title}
-                style={{
-                  background: "rgba(255,255,255,0.02)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "8px",
-                  padding: "1.6rem",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "1rem",
-                  transition: "background 0.2s",
-                }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLElement).style.background =
-                    "rgba(255,255,255,0.04)")
-                }
-                onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLElement).style.background =
-                    "rgba(255,255,255,0.02)")
-                }
-              >
-                <div style={{ fontSize: "1.6rem" }}>{v.icon}</div>
+            {values.map((v) => {
+              const IconComponent = v.icon;
+              return (
                 <div
+                  key={v.title}
                   style={{
-                    color: "var(--white)",
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
+                    background: "rgba(255,255,255,0.02)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "8px",
+                    padding: "1.6rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "1rem",
+                    transition: "background 0.2s, border-color 0.2s, transform 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.background = "rgba(255,255,255,0.04)";
+                    el.style.borderColor = "var(--accent)";
+                    el.style.transform = "translateY(-4px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.background = "rgba(255,255,255,0.02)";
+                    el.style.borderColor = "var(--border)";
+                    el.style.transform = "translateY(0)";
                   }}
                 >
-                  {v.title}
+                  <div
+                    style={{
+                      background: "rgba(0,200,160,0.1)",
+                      width: 52,
+                      height: 52,
+                      borderRadius: "10px",
+                      display: "grid",
+                      placeItems: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <IconComponent size={24} color="var(--accent)" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p
+                      style={{
+                        color: "var(--white)",
+                        fontWeight: 600,
+                        fontSize: "1rem",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      {v.title}
+                    </p>
+                    <p
+                      style={{
+                        color: "var(--text-muted)",
+                        fontSize: "0.85rem",
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}
+                    >
+                      {v.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
