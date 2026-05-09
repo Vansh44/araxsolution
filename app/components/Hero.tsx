@@ -86,7 +86,7 @@ export default function Hero() {
               maxWidth: 420,
             }}
           >
-            ARAX Solutions Trust helps clients simplify complex project,
+            ARAX Solution helps clients simplify complex project,
             automation, SCADA, control, and telemetry environments with
             practical coordination, technical support, and reliable delivery.
           </p>
