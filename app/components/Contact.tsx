@@ -11,7 +11,7 @@ const contactItems = [
   {
     label: "Focus",
     value:
-      "Project management, automation, SCADA, control, Document control and telemetry support",
+      "SCADA, Project Management, Document Control and Telemetry Support",
   },
 ];
 
