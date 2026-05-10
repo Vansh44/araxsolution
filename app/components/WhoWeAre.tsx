@@ -152,7 +152,7 @@ export default function WhoWeAre() {
                 }}
               >
                 To be the most trusted delivery partner in Australia for
-                automation, control, and critical infrastructure projects.
+                SCADA, control and automation got critical innfrastructure projects.
               </p>
             </div>
           </div>
