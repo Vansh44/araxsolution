@@ -11,7 +11,7 @@ const contactItems = [
   {
     label: "Focus",
     value:
-      "Project management, automation, SCADA, control, and telemetry support",
+      "Project management, automation, SCADA, control, Document control and telemetry support",
   },
 ];
 
@@ -169,10 +169,9 @@ export default function Contact() {
             >
               <Select label="Industry / Sector *" name="industry" required>
                 <option value="">Select industry...</option>
-                <option value="water">Water & Wastewater</option>
-                <option value="electrical">Electrical</option>
-                <option value="gas">Gas</option>
-                <option value="mining">Mining</option>
+                <option value="Water & Wastewater">Water & Wastewater</option>
+                <option value="Power & Renewable">Power & Renewable</option>
+                <option value="Mining">Mining</option>
                 <option value="other">Other</option>
               </Select>
               <Select label="Number of Assets / Sites" name="assets">

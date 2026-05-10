@@ -13,6 +13,7 @@ const services = [
   "SCADA & Control Systems",
   "Automation",
   "Technical Support",
+  "Document Control",
 ];
 
 export default function Footer() {

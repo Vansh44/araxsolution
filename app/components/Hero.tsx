@@ -152,7 +152,7 @@ export default function Hero() {
           />
           <StatCard
             icon={Layers}
-            label="Supporting water, wastewater, power, and mining sectors"
+            label="Supporting the Water & Wastewater, Power & Renewable Energy, and Mining sectors"
           />
           <div
             style={{
