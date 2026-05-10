@@ -107,7 +107,7 @@ export default function Footer() {
             Solutions Trust. All rights reserved.
           </span>
           <span style={{ color: "var(--accent)" }}>
-            Australian-Based · Technically Focused
+            Australian-Based · Technology Focused
           </span>
         </div>
       </div>

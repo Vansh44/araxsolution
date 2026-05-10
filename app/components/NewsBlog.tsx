@@ -9,7 +9,10 @@ export default function NewsBlog() {
   const [showAll, setShowAll] = useState(false);
   const displayedPosts = showAll ? blogPosts : blogPosts.slice(0, 3);
   return (
-    <section id="news-blog" style={{ padding: "5rem 3rem" }}>
+    <section
+      id="news-blog"
+      style={{ padding: "5rem 3rem", background: "var(--navy-mid)" }}
+    >
       <div style={{ margin: "0 auto", maxWidth: 1080 }}>
         <div
           style={{

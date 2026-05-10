@@ -7,7 +7,7 @@ export default function WhoWeArePage() {
     <main>
       <PageHero
         title="Simplifying Complexity. Delivering Results."
-        subtitle="ARAX Solutions Trust is an Australian-based service provider built around one belief — that complex technical environments deserve structured, accountable, and high-quality delivery."
+        // subtitle="ARAX Solutions Trust is an Australian-based service provider built around one belief — that complex technical environments deserve structured, accountable, and high-quality delivery."
       />
       <WhoWeAre />
       <Model />

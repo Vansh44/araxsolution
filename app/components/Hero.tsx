@@ -1,4 +1,40 @@
 "use client";
+import { MapPin, Layers, LucideIcon } from "lucide-react";
+
+function StatCard({
+  label,
+  icon: IconComponent,
+}: {
+  label: string;
+  icon: LucideIcon;
+}) {
+  return (
+    <div
+      style={{
+        background: "rgba(255,255,255,0.03)",
+        border: "1px solid var(--border)",
+        borderTop: "2px solid var(--accent)",
+        borderRadius: "10px",
+        padding: "1.4rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: "0.75rem",
+      }}
+    >
+      <IconComponent size={18} color="var(--accent)" strokeWidth={1.5} />
+      <p
+        style={{
+          color: "var(--text-primary)",
+          fontSize: "0.82rem",
+          lineHeight: 1.6,
+          margin: 0,
+        }}
+      >
+        {label}
+      </p>
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
@@ -17,7 +53,7 @@ export default function Hero() {
         aria-hidden
         style={{
           background:
-            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 112px)",
+            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%)",
           inset: 0,
           pointerEvents: "none",
           position: "absolute",
@@ -86,9 +122,9 @@ export default function Hero() {
               maxWidth: 420,
             }}
           >
-            ARAX Solution helps clients simplify complex project, automation,
-            SCADA, control, and telemetry environments with practical
-            coordination, technical support, and reliable delivery.
+            ARAX Solutions Trust helps clients simplify complex project,
+            automation, SCADA, control, and telemetry environments with
+            practical coordination, technical support, and reliable delivery.
           </p>
 
           <div
@@ -111,14 +147,12 @@ export default function Hero() {
           }}
         >
           <StatCard
-            icon="AU"
-            label="Australian-based service provider"
-            num="100%"
+            icon={MapPin}
+            label="Australian-based service provider with extended delivery capability"
           />
           <StatCard
-            icon="IN"
-            label="Water, wastewater, power, and mining sectors"
-            num="4"
+            icon={Layers}
+            label="Supporting water, wastewater, power, and mining sectors"
           />
           <div
             style={{
@@ -202,58 +236,5 @@ function HeroButton({
     >
       {children}
     </a>
-  );
-}
-
-function StatCard({
-  icon,
-  label,
-  num,
-}: {
-  icon: string;
-  label: string;
-  num: string;
-}) {
-  return (
-    <div
-      style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid var(--border)",
-        borderRadius: "10px",
-        padding: "1.4rem",
-      }}
-    >
-      <div
-        style={{
-          color: "var(--accent)",
-          fontSize: "0.72rem",
-          fontWeight: 700,
-          letterSpacing: "0.14em",
-          marginBottom: "0.7rem",
-        }}
-      >
-        {icon}
-      </div>
-      <div
-        style={{
-          color: "var(--white)",
-          fontFamily: "var(--font-display)",
-          fontSize: "1.65rem",
-          lineHeight: 1,
-          marginBottom: "0.5rem",
-        }}
-      >
-        {num}
-      </div>
-      <p
-        style={{
-          color: "var(--text-muted)",
-          fontSize: "0.78rem",
-          lineHeight: 1.5,
-        }}
-      >
-        {label}
-      </p>
-    </div>
   );
 }

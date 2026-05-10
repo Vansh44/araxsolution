@@ -1,46 +1,55 @@
 "use client";
-const pillars = [
+
+import React from "react";
+import { MapPin, Globe, ShieldCheck, LucideIcon, Check } from "lucide-react";
+
+interface Pillar {
+  num: string;
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  points: string[];
+}
+
+const pillars: Pillar[] = [
   {
     num: "01",
-    icon: "🇦🇺",
+    icon: MapPin,
     title: "Australia-Led Client Engagement",
-    desc: "All client engagement, decision-making, and accountability are led from Australia — ensuring direct access to experienced professionals who understand your operational environment.",
+    desc: "Direct access to experienced professionals who understand your operational environment.",
     points: [
       "Client relationship management & communication",
       "Project governance and reporting",
       "Technical oversight and solution alignment",
-      "Quality assurance and delivery validation",
     ],
   },
   {
     num: "02",
-    icon: "🌐",
+    icon: Globe,
     title: "Extended Delivery Capability",
-    desc: "Scalable support for defined non-critical and repeatable tasks, enhancing efficiency without compromising governance or quality.",
+    desc: "Scalable support for repeatable tasks without compromising governance.",
     points: [
       "Documentation and administrative support",
       "Data processing and reporting assistance",
-      "Drafting and formatting technical outputs",
       "Automation and workflow development support",
     ],
   },
   {
     num: "03",
-    icon: "🔒",
+    icon: ShieldCheck,
     title: "Governance & Quality Assurance",
-    desc: "A structured framework ensures all deliverables meet required standards for quality, accuracy, and compliance across every engagement.",
+    desc: "Structured frameworks ensuring quality, accuracy, and compliance.",
     points: [
       "Australia-based final validation of all outputs",
       "Defined QA checkpoints throughout delivery",
       "Standardized templates and delivery processes",
-      "Risk and issue management embedded in delivery",
     ],
   },
 ];
 
 export default function Model() {
   return (
-    <section id="model" style={{ padding: "7rem 3rem" }}>
+    <section id="model" style={{ padding: "5rem 3rem" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <Eyebrow>Delivery Model Structure</Eyebrow>
         <h2
@@ -68,12 +77,12 @@ export default function Model() {
         </p>
 
         <div
+          className="model-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
             gap: "1.25rem",
           }}
-          className="model-grid"
         >
           {pillars.map((p) => (
             <PillarCard key={p.num} {...p} />
@@ -90,39 +99,32 @@ export default function Model() {
   );
 }
 
-function PillarCard({
-  num,
-  icon,
-  title,
-  desc,
-  points,
-}: {
-  num: string;
-  icon: string;
-  title: string;
-  desc: string;
-  points: string[];
-}) {
+function PillarCard({ num, icon: IconComponent, title, desc, points }: Pillar) {
   return (
     <div
       style={{
         background: "rgba(255,255,255,0.025)",
         border: "1px solid var(--border)",
-        borderRadius: "10px",
+        borderRadius: "12px",
         padding: "2rem 1.8rem",
         position: "relative",
         overflow: "hidden",
-        transition: "border-color 0.25s, transform 0.2s",
+        transition: "border-color 0.25s, transform 0.2s, background 0.25s",
+        display: "flex",
+        flexDirection: "column",
+        gap: "1.2rem",
       }}
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLElement;
         el.style.borderColor = "var(--accent-border)";
-        el.style.transform = "translateY(-3px)";
+        el.style.transform = "translateY(-4px)";
+        el.style.background = "rgba(255,255,255,0.04)";
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget as HTMLElement;
         el.style.borderColor = "var(--border)";
         el.style.transform = "translateY(0)";
+        el.style.background = "rgba(255,255,255,0.025)";
       }}
     >
       {/* Ghost number */}
@@ -143,68 +145,91 @@ function PillarCard({
         {num}
       </span>
 
+      {/* Icon */}
       <div
         style={{
-          width: 40,
-          height: 40,
-          borderRadius: "8px",
-          background: "var(--accent-dim)",
+          width: 48,
+          height: 48,
+          borderRadius: "10px",
+          background: "rgba(0,200,160,0.1)",
           border: "1px solid var(--accent-border)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "1.2rem",
-          marginBottom: "1.2rem",
+          display: "grid",
+          placeItems: "center",
+          flexShrink: 0,
         }}
       >
-        {icon}
+        <IconComponent size={22} color="var(--accent)" strokeWidth={1.5} />
       </div>
 
-      <h3
-        style={{
-          fontSize: "0.95rem",
-          fontWeight: 600,
-          color: "var(--white)",
-          marginBottom: "0.7rem",
-          lineHeight: 1.35,
-        }}
-      >
-        {title}
-      </h3>
-      <p
-        style={{
-          fontSize: "0.82rem",
-          color: "var(--text-muted)",
-          lineHeight: 1.65,
-          marginBottom: "1.2rem",
-        }}
-      >
-        {desc}
-      </p>
+      {/* Text */}
+      <div>
+        <h3
+          style={{
+            fontSize: "0.95rem",
+            fontWeight: 600,
+            color: "var(--white)",
+            marginBottom: "0.6rem",
+            lineHeight: 1.35,
+          }}
+        >
+          {title}
+        </h3>
+        <p
+          style={{
+            fontSize: "0.82rem",
+            color: "var(--text-muted)",
+            lineHeight: 1.65,
+            margin: 0,
+          }}
+        >
+          {desc}
+        </p>
+      </div>
 
-      <ul style={{ listStyle: "none" }}>
+      {/* Divider */}
+      <div
+        style={{
+          height: "1px",
+          background: "var(--border)",
+        }}
+      />
+
+      {/* Points */}
+      <ul
+        style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.5rem",
+        }}
+      >
         {points.map((pt) => (
           <li
             key={pt}
             style={{
               fontSize: "0.78rem",
               color: "var(--text-primary)",
-              padding: "0.28rem 0 0.28rem 1rem",
-              position: "relative",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.55rem",
               lineHeight: 1.5,
             }}
           >
             <span
-              aria-hidden
               style={{
-                position: "absolute",
-                left: 0,
-                color: "var(--accent)",
-                fontSize: "0.7rem",
-                top: "0.38rem",
+                display: "grid",
+                placeItems: "center",
+                width: 16,
+                height: 16,
+                borderRadius: "50%",
+                background: "rgba(0,200,160,0.12)",
+                flexShrink: 0,
+                marginTop: "0.05rem",
               }}
             >
-              →
+              <Check size={10} color="var(--accent)" strokeWidth={2.5} />
             </span>
             {pt}
           </li>

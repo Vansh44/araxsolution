@@ -7,8 +7,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://araxsolution.com"),
 
   title: {
-    default: "ARAX Solution - Simplifying Complexity. Delivering Results.",
-    template: "%s | ARAX Solution",
+    default:
+      "ARAX Solutions Trust - Simplifying Complexity. Delivering Results.",
+    template: "%s | ARAX Solutions Trust",
   },
 
   description:
