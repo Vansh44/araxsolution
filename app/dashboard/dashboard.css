@@ -380,7 +380,11 @@
 }
 
 .dash-badge-superadmin {
-  background: linear-gradient(135deg, rgba(0, 184, 156, 0.15), rgba(8, 145, 178, 0.15));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 184, 156, 0.15),
+    rgba(8, 145, 178, 0.15)
+  );
   color: var(--dash-accent);
   border: 1px solid var(--dash-accent-border);
 }
@@ -625,8 +629,12 @@
 
 /* --- Animations --- */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
@@ -641,7 +649,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .dash-spinner {
@@ -789,6 +799,7 @@
 /* --- Login Page --- */
 .dash-login-page {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;

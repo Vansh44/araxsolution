@@ -23,7 +23,9 @@ export default function AcceptInvitePage() {
       const { data, error: sessionError } = await supabase.auth.getSession();
 
       if (sessionError) {
-        setError("Invalid or expired invite link. Please contact your administrator.");
+        setError(
+          "Invalid or expired invite link. Please contact your administrator.",
+        );
         setChecking(false);
         return;
       }
@@ -38,7 +40,9 @@ export default function AcceptInvitePage() {
           if (retryData.session) {
             setSessionReady(true);
           } else {
-            setError("Invalid or expired invite link. Please contact your administrator.");
+            setError(
+              "Invalid or expired invite link. Please contact your administrator.",
+            );
           }
           setChecking(false);
         }, 1500);

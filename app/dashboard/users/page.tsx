@@ -428,9 +428,9 @@ export default function UsersPage() {
                     <strong style={{ color: "var(--dash-accent)" }}>
                       How it works:
                     </strong>{" "}
-                    An invite email will be sent to this address with a temporary
-                    password. On their first login, the user will be prompted to
-                    set a new password.
+                    An invite email will be sent to this address with a
+                    temporary password. On their first login, the user will be
+                    prompted to set a new password.
                   </div>
                 </div>
               </div>
@@ -474,14 +474,9 @@ export default function UsersPage() {
       {/* Credentials Modal — shown after user creation */}
       {showCredentialsModal && (
         <div className="dash-modal-overlay">
-          <div
-            className="dash-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="dash-modal" onClick={(e) => e.stopPropagation()}>
             <div className="dash-modal-header">
-              <h3 className="dash-modal-title">
-                ✓ User Invited Successfully
-              </h3>
+              <h3 className="dash-modal-title">✓ User Invited Successfully</h3>
             </div>
             <div className="dash-modal-body">
               <p

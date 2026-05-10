@@ -94,7 +94,9 @@ export default function DashboardHome() {
 
   if (loading) {
     return (
-      <div style={{ display: "flex", justifyContent: "center", padding: "4rem" }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", padding: "4rem" }}
+      >
         <div className="dash-spinner" style={{ width: 28, height: 28 }} />
       </div>
     );
@@ -110,7 +112,10 @@ export default function DashboardHome() {
         </div>
         <div className="dash-stat-card">
           <span className="dash-stat-label">New</span>
-          <span className="dash-stat-value" style={{ color: "var(--dash-accent)" }}>
+          <span
+            className="dash-stat-value"
+            style={{ color: "var(--dash-accent)" }}
+          >
             {stats.newCount}
           </span>
         </div>
@@ -120,7 +125,10 @@ export default function DashboardHome() {
         </div>
         <div className="dash-stat-card">
           <span className="dash-stat-label">In Progress</span>
-          <span className="dash-stat-value" style={{ color: "var(--dash-warning)" }}>
+          <span
+            className="dash-stat-value"
+            style={{ color: "var(--dash-warning)" }}
+          >
             {stats.inProgress}
           </span>
         </div>
@@ -141,7 +149,13 @@ export default function DashboardHome() {
 
         {recentEnquiries.length === 0 ? (
           <div className="dash-empty">
-            <svg className="dash-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg
+              className="dash-empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
             </svg>

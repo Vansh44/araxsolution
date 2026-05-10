@@ -46,9 +46,15 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname === "/dashboard/accept-invite";
   const isChangePasswordPage =
     request.nextUrl.pathname === "/dashboard/change-password";
+  const isForgotPasswordPage =
+    request.nextUrl.pathname === "/dashboard/forgot-password";
 
   const isPublicDashboardPage =
-    isLoginPage || isSetupPage || isAcceptInvitePage;
+    isLoginPage ||
+    isSetupPage ||
+    isAcceptInvitePage ||
+    isForgotPasswordPage ||
+    isChangePasswordPage;
 
   // Redirect unauthenticated users to login (except public pages)
   if (isDashboardRoute && !isPublicDashboardPage && !user) {
@@ -66,7 +72,12 @@ export async function updateSession(request: NextRequest) {
 
   // If user is logged in and NOT on the change-password page,
   // check if they need to change their password
-  if (user && isDashboardRoute && !isChangePasswordPage && !isPublicDashboardPage) {
+  if (
+    user &&
+    isDashboardRoute &&
+    !isChangePasswordPage &&
+    !isPublicDashboardPage
+  ) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("must_change_password")

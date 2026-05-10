@@ -67,9 +67,9 @@ export default function ChangePasswordPage() {
             AX
           </div>
         </div>
-        <h1 className="dash-login-title">Set New Password</h1>
+        <h1 className="dash-login-title">Change Password</h1>
         <p className="dash-login-subtitle">
-          You must change your temporary password before continuing.
+          Please enter a new password for your account.
         </p>
 
         <form className="dash-login-form" onSubmit={handleChangePassword}>
@@ -131,7 +131,7 @@ export default function ChangePasswordPage() {
                 Updating...
               </span>
             ) : (
-              "Set Password & Continue"
+              "Update Password"
             )}
           </button>
         </form>

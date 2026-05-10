@@ -216,8 +216,13 @@ export default function SetupPage() {
             style={{ width: "100%", padding: "0.75rem", marginTop: "0.25rem" }}
           >
             {loading ? (
-              <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <span className="dash-spinner" style={{ width: 16, height: 16 }} />
+              <span
+                style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
+              >
+                <span
+                  className="dash-spinner"
+                  style={{ width: 16, height: 16 }}
+                />
                 Creating account...
               </span>
             ) : (

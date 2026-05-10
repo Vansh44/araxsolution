@@ -93,53 +93,46 @@ export async function POST(req: NextRequest) {
       Math.random().toString(36).slice(2, 8) +
       Math.random().toString(36).slice(2, 8).toUpperCase();
 
-    // Create user with temp password and mark as must_change_password
-    const { data: newUser, error: createError } =
-      await adminClient.auth.admin.createUser({
-        email,
-        password: tempPassword,
-        email_confirm: true, // Skip email verification
-        user_metadata: {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+    // 1. Send the invite email via Supabase's built-in invite system.
+    // This creates the user and triggers the "Invite User" email template.
+    // We pass `temp_password` in the data so you can use {{ .Data.temp_password }} in the email template.
+    const { data: inviteData, error: inviteError } =
+      await adminClient.auth.admin.inviteUserByEmail(email, {
+        redirectTo: `${siteUrl}/dashboard/login`,
+        data: {
           full_name,
           role,
           must_change_password: true,
+          temp_password: tempPassword,
         },
       });
 
-    if (createError) {
-      return NextResponse.json(
-        { error: createError.message },
-        { status: 400 },
-      );
+    if (inviteError) {
+      return NextResponse.json({ error: inviteError.message }, { status: 400 });
     }
 
-    // Update the profile to set must_change_password
-    if (newUser.user) {
+    if (inviteData.user) {
+      // 2. Update the newly created user's password to the temp password
+      // and auto-confirm their email so they can actually log in manually.
+      await adminClient.auth.admin.updateUserById(inviteData.user.id, {
+        password: tempPassword,
+        email_confirm: true,
+      });
+
+      // 3. Ensure the custom profile has the correct flags
       await adminClient
         .from("profiles")
         .update({ must_change_password: true })
-        .eq("id", newUser.user.id);
+        .eq("id", inviteData.user.id);
     }
-
-    // Send the invite email via Supabase's built-in invite system.
-    // This sends an email with a magic link + we also include the temp password.
-    const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-    await adminClient.auth.admin.inviteUserByEmail(email, {
-      redirectTo: `${siteUrl}/dashboard/accept-invite`,
-      data: {
-        full_name,
-        role,
-        must_change_password: true,
-      },
-    });
 
     return NextResponse.json(
       {
-        user: newUser.user,
+        user: inviteData.user,
         tempPassword,
-        message: `Invite email sent to ${email}. Temporary password: ${tempPassword}`,
+        message: `Invite email sent to ${email}.`,
       },
       { status: 201 },
     );
@@ -203,10 +196,7 @@ export async function DELETE(req: NextRequest) {
       await adminClient.auth.admin.deleteUser(userId);
 
     if (deleteError) {
-      return NextResponse.json(
-        { error: deleteError.message },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: deleteError.message }, { status: 400 });
     }
 
     return NextResponse.json({ success: true });

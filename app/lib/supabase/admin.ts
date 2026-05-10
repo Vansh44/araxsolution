@@ -8,16 +8,12 @@ export function createAdminClient() {
 
   if (!url || !key || url === "your-supabase-url-here") {
     // Return a dummy client during build when env vars aren't set
-    return createClient(
-      "https://placeholder.supabase.co",
-      "placeholder-key",
-      {
-        auth: {
-          autoRefreshToken: false,
-          persistSession: false,
-        },
+    return createClient("https://placeholder.supabase.co", "placeholder-key", {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
       },
-    );
+    });
   }
 
   return createClient(url, key, {

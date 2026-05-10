@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { createClient } from "@/app/lib/supabase/client";
 
 interface Enquiry {
@@ -44,19 +44,21 @@ const REASON_OPTIONS = [
 export default function EnquiriesPage() {
   const supabase = createClient();
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
-  const [filteredEnquiries, setFilteredEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [reasonFilter, setReasonFilter] = useState("");
-  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "success" | "error";
+  } | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
   const isSuperAdmin = profile?.role === "superadmin";
 
-  const applyFilters = useCallback(() => {
+  const filteredEnquiries = useMemo(() => {
     let filtered = [...enquiries];
 
     if (search) {
@@ -77,7 +79,7 @@ export default function EnquiriesPage() {
       filtered = filtered.filter((e) => e.reason === reasonFilter);
     }
 
-    setFilteredEnquiries(filtered);
+    return filtered;
   }, [enquiries, search, statusFilter, reasonFilter]);
 
   useEffect(() => {
@@ -111,10 +113,6 @@ export default function EnquiriesPage() {
 
     loadData();
   }, [supabase]);
-
-  useEffect(() => {
-    applyFilters();
-  }, [applyFilters]);
 
   const showToast = (message: string, type: "success" | "error") => {
     setToast({ message, type });
@@ -192,7 +190,9 @@ export default function EnquiriesPage() {
 
   if (loading) {
     return (
-      <div style={{ display: "flex", justifyContent: "center", padding: "4rem" }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", padding: "4rem" }}
+      >
         <div className="dash-spinner" style={{ width: 28, height: 28 }} />
       </div>
     );
@@ -207,7 +207,15 @@ export default function EnquiriesPage() {
       >
         <div className="dash-filters">
           <div className="dash-search" style={{ flex: 1, maxWidth: 320 }}>
-            <svg className="dash-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              className="dash-search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
@@ -260,7 +268,13 @@ export default function EnquiriesPage() {
       <div className="dash-card" style={{ padding: 0 }}>
         {filteredEnquiries.length === 0 ? (
           <div className="dash-empty">
-            <svg className="dash-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg
+              className="dash-empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
@@ -283,7 +297,9 @@ export default function EnquiriesPage() {
                   <th>Industry</th>
                   <th>Status</th>
                   <th>Date</th>
-                  {isSuperAdmin && <th style={{ textAlign: "center" }}>Actions</th>}
+                  {isSuperAdmin && (
+                    <th style={{ textAlign: "center" }}>Actions</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -307,7 +323,13 @@ export default function EnquiriesPage() {
                           title="Delete enquiry"
                           style={{ color: "var(--dash-danger)" }}
                         >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 15, height: 15 }}>
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            style={{ width: 15, height: 15 }}
+                          >
                             <polyline points="3 6 5 6 21 6" />
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                           </svg>
@@ -343,7 +365,13 @@ export default function EnquiriesPage() {
                 className="dash-btn dash-btn-ghost"
                 onClick={() => setSelectedEnquiry(null)}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 18, height: 18 }}>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  style={{ width: 18, height: 18 }}
+                >
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
@@ -359,7 +387,10 @@ export default function EnquiriesPage() {
                 <div className="dash-detail-value">
                   <a
                     href={`mailto:${selectedEnquiry.email}`}
-                    style={{ color: "var(--dash-accent)", textDecoration: "none" }}
+                    style={{
+                      color: "var(--dash-accent)",
+                      textDecoration: "none",
+                    }}
                   >
                     {selectedEnquiry.email}
                   </a>
@@ -514,7 +545,13 @@ export default function EnquiriesPage() {
                     className="dash-btn dash-btn-danger dash-btn-sm"
                     onClick={() => setDeleteConfirm(selectedEnquiry.id)}
                   >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 14, height: 14 }}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      style={{ width: 14, height: 14 }}
+                    >
                       <polyline points="3 6 5 6 21 6" />
                       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                     </svg>
@@ -529,7 +566,10 @@ export default function EnquiriesPage() {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
-        <div className="dash-modal-overlay" onClick={() => setDeleteConfirm(null)}>
+        <div
+          className="dash-modal-overlay"
+          onClick={() => setDeleteConfirm(null)}
+        >
           <div className="dash-modal" onClick={(e) => e.stopPropagation()}>
             <div className="dash-modal-header">
               <h3 className="dash-modal-title">Delete Enquiry</h3>
@@ -537,7 +577,13 @@ export default function EnquiriesPage() {
                 className="dash-btn dash-btn-ghost"
                 onClick={() => setDeleteConfirm(null)}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 18, height: 18 }}>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  style={{ width: 18, height: 18 }}
+                >
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
