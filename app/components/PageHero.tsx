@@ -11,7 +11,7 @@ export default function PageHero({ title, subtitle }: PageHeroProps) {
   return (
     <section
       style={{
-        padding: "5rem 3rem 3rem",
+        padding: "7rem 3rem 3rem",
         background: "var(--navy)",
         position: "relative",
         overflow: "hidden",
@@ -21,7 +21,7 @@ export default function PageHero({ title, subtitle }: PageHeroProps) {
         aria-hidden
         style={{
           background:
-            "linear-gradient(120deg, rgba(0,184,156,0.06), transparent 34%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 112px)",
+            "linear-gradient(120deg, rgba(0,184,156,0.06), transparent 34%)",
           inset: 0,
           pointerEvents: "none",
           position: "absolute",

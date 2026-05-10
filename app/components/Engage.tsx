@@ -34,7 +34,10 @@ const models: Model[] = [
 
 export default function Engage() {
   return (
-    <section id="engage" style={{ padding: "5rem 3rem", background: "var(--navy-mid)" }}>
+    <section
+      id="engage"
+      style={{ padding: "5rem 3rem", background: "var(--navy-mid)" }}
+    >
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <Eyebrow>Engagement Approach</Eyebrow>
         <h2

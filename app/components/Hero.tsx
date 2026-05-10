@@ -53,7 +53,7 @@ export default function Hero() {
         aria-hidden
         style={{
           background:
-            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 112px)",
+            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%)",
           inset: 0,
           pointerEvents: "none",
           position: "absolute",
