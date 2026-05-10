@@ -241,7 +241,7 @@ export default function WorkWithUs() {
                   margin: 0,
                 }}
               >
-                ✉️ ashu@araxsolution.com
+                ✉️ araxsolutionstrust@gmail.com
               </p>
             </div>
 
