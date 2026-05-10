@@ -151,8 +151,8 @@ export default function WhoWeAre() {
                   lineHeight: 1.6,
                 }}
               >
-                To be the most trusted delivery partner in Australia for
-                SCADA, control and automation got critical innfrastructure projects.
+                To be the most trusted delivery partner in Australia for SCADA,
+                control and automation got critical innfrastructure projects.
               </p>
             </div>
           </div>
