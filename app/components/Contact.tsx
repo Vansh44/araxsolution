@@ -10,8 +10,7 @@ const contactItems = [
   { label: "ABN", value: "72 524 382 619" },
   {
     label: "Focus",
-    value:
-      "SCADA, Project Management, Document Control and Telemetry Support",
+    value: "SCADA, Project Management, Document Control and Telemetry Support",
   },
 ];
 
