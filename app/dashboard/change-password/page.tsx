@@ -52,8 +52,9 @@ export default function ChangePasswordPage() {
         .eq("id", user.id);
     }
 
-    router.push("/dashboard");
-    router.refresh();
+    // Force a full page reload to ensure the new Supabase cookies
+    // are properly sent to the server on the next request.
+    window.location.href = "/dashboard";
   };
 
   return (
