@@ -65,9 +65,9 @@ export default function EnquiriesPage() {
       const q = search.toLowerCase();
       filtered = filtered.filter(
         (e) =>
-          e.name.toLowerCase().includes(q) ||
-          e.email.toLowerCase().includes(q) ||
-          e.company.toLowerCase().includes(q),
+          (e.name || "").toLowerCase().includes(q) ||
+          (e.email || "").toLowerCase().includes(q) ||
+          (e.company || "").toLowerCase().includes(q),
       );
     }
 
