@@ -6,7 +6,6 @@ const sendEmailNotification = async (body: Record<string, unknown>) => {
   const toAddress = process.env.NOTIFY_EMAIL;
   const fromAddress = process.env.NOTIFY_FROM;
 
-
   if (!apiKey || !toAddress) {
     console.warn(
       "RESEND_API_KEY or NOTIFY_EMAIL is not configured — skipping mail notification",
