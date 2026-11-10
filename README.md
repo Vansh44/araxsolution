@@ -1,6 +1,6 @@
 # ARAX Solutions Trust — Website
 
-Built with **Next.js 15** (App Router) + **TypeScript** + **Tailwind CSS**.
+Built with **Next.js 16** (App Router) + **TypeScript** + **Tailwind CSS**.
 
 ## Getting Started
 
@@ -42,21 +42,30 @@ No environment variables required. Deploys out of the box.
 
 ```
 app/
-├── layout.tsx          # Root layout + metadata
-├── page.tsx            # Home page (assembles all sections)
-├── globals.css         # Design tokens + global styles
+├── layout.tsx            # Root layout, fonts, site-wide metadata
+├── page.tsx              # Home page (assembles the sections below)
+├── globals.css           # Design tokens + all public-site styles
+├── sitemap.ts, robots.ts # SEO routes
+├── pages/                # Inner pages (served at /who-we-are etc. via rewrites)
+├── lib/
+│   ├── site.ts           # Company details + navigation links
+│   ├── services.ts       # Services and sectors content
+│   └── blogData.ts       # Blog posts
 └── components/
-    ├── Nav.tsx         # Fixed navigation bar
-    ├── Hero.tsx        # Hero section with stats
-    ├── Challenges.tsx  # Challenge → approach table
-    ├── Model.tsx       # 3-pillar delivery model cards
-    ├── Benefits.tsx    # 6 client benefit cards
-    ├── Engage.tsx      # Engagement models + principle quote
-    └── Footer.tsx      # Footer with links and ABN
+    ├── Nav.tsx, Footer.tsx, LayoutShell.tsx
+    ├── Motion.tsx        # Scroll reveal + pauses off-screen animation
+    ├── Hero.tsx          # Home hero (the only animated illustration)
+    ├── PageIntro.tsx     # Short, content-first opening for inner pages
+    ├── ServiceShowcase.tsx, SectorCards.tsx, FeatureGrid.tsx, PostCard.tsx
+    └── art/InfraArt.tsx  # SVG line illustrations
+
+public/images/
+├── blog/                 # Blog post images
+└── site/                 # Site photography (sources in CREDITS.md)
 ```
 
 ## Customisation
 
 - **Colors**: Edit CSS variables in `app/globals.css` (`:root` block)
-- **Content**: Each section component holds its own data array at the top of the file — easy to update
+- **Content**: Shared content lives in `app/lib/`; section-specific copy sits at the top of each component
 - **Fonts**: Change `@import` in `globals.css` and update `--font-display` / `--font-body` variables

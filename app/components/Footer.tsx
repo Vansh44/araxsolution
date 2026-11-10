@@ -1,12 +1,6 @@
-"use client";
-
-const navLinks = [
-  { label: "Who We Are", href: "who-we-are" },
-  { label: "What We Do", href: "what-we-do" },
-  { label: "Work With Us", href: "work-with-us" },
-  { label: "News / Blog", href: "news-blog" },
-  { label: "Contact Us", href: "contact" },
-];
+import Link from "next/link";
+import BrandMark from "./BrandMark";
+import { navLinks, site } from "../lib/site";
 
 const services = [
   "Project Management",
@@ -18,146 +12,66 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer
-      style={{
-        background: "var(--navy-mid)",
-        borderTop: "1px solid var(--border)",
-        padding: "3.5rem 3rem 2rem",
-      }}
-    >
-      <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <div
-          className="footer-inner"
-          style={{
-            borderBottom: "1px solid var(--border)",
-            display: "grid",
-            gap: "3rem",
-            gridTemplateColumns: "2fr 1fr 1fr",
-            paddingBottom: "2.5rem",
-          }}
-        >
-          <div>
-            <p
-              style={{
-                color: "var(--white)",
-                fontFamily: "var(--font-display)",
-                fontSize: "1.1rem",
-                marginBottom: "0.5rem",
-              }}
-            >
-              ARAX <span style={{ color: "var(--accent)" }}>Solutions</span>{" "}
-              Trust
-            </p>
-            <p
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "0.8rem",
-                marginBottom: "0.3rem",
-              }}
-            >
-              Simplifying Complexity. Delivering Results.
-            </p>
-            <p style={{ color: "var(--text-faint)", fontSize: "0.72rem" }}>
-              ARAX Holdings Pty Ltd ATF ARAX Solutions Trust
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <BrandMark />
+            <p className="footer-tagline">{site.tagline}</p>
+            <p className="footer-legal">
+              {site.legal}
               <br />
-              ABN: 72 524 382 619
+              ABN: {site.abn}
             </p>
           </div>
 
           <div>
-            <FooterHeading>Company</FooterHeading>
-            <ul style={{ listStyle: "none" }}>
+            <p className="footer-heading">Company</p>
+            <ul className="footer-list">
               {navLinks.map((link) => (
-                <FooterLink key={link.href} href={link.href}>
-                  {link.label}
-                </FooterLink>
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
               ))}
+              <li>
+                <Link href="/contact">Contact Us</Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <FooterHeading>Services</FooterHeading>
-            <ul style={{ listStyle: "none" }}>
+            <p className="footer-heading">Services</p>
+            <ul className="footer-list">
               {services.map((service) => (
-                <li key={service} style={{ marginBottom: "0.5rem" }}>
-                  <span
-                    style={{ color: "var(--text-muted)", fontSize: "0.83rem" }}
-                  >
-                    {service}
-                  </span>
+                <li key={service}>
+                  <Link href="/what-we-do">{service}</Link>
                 </li>
               ))}
             </ul>
           </div>
+
+          <div className="footer-contact">
+            <p className="footer-heading">Get in touch</p>
+            <ul className="footer-list">
+              <li>
+                <a href={site.phone.href}>{site.phone.label}</a>
+              </li>
+              <li>
+                <a href={site.email.href}>{site.email.label}</a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div
-          style={{
-            alignItems: "center",
-            color: "var(--text-faint)",
-            display: "flex",
-            flexWrap: "wrap",
-            fontSize: "0.75rem",
-            gap: "0.5rem",
-            justifyContent: "space-between",
-            paddingTop: "1.5rem",
-          }}
-        >
+        <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} ARAX Holdings Pty Ltd ATF ARAX
-            Solutions Trust. All rights reserved.
+            © {new Date().getFullYear()} {site.legal}. All rights reserved.
           </span>
-          <span style={{ color: "var(--accent)" }}>
+          <span className="footer-bottom__tag">
             Australian-Based · Technology Focused
           </span>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .footer-inner { grid-template-columns: 1fr !important; gap: 2rem !important; }
-        }
-      `}</style>
     </footer>
-  );
-}
-
-function FooterHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      style={{
-        color: "var(--text-faint)",
-        fontSize: "0.68rem",
-        fontWeight: 600,
-        letterSpacing: "0.14em",
-        marginBottom: "1rem",
-        textTransform: "uppercase",
-      }}
-    >
-      {children}
-    </p>
-  );
-}
-
-function FooterLink({
-  children,
-  href,
-}: {
-  children: React.ReactNode;
-  href: string;
-}) {
-  return (
-    <li style={{ marginBottom: "0.5rem" }}>
-      <a
-        href={href}
-        style={{
-          color: "var(--text-muted)",
-          fontSize: "0.83rem",
-          textDecoration: "none",
-        }}
-      >
-        {children}
-      </a>
-    </li>
   );
 }

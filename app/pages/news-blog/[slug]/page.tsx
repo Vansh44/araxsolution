@@ -1,150 +1,115 @@
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { blogPosts } from "../../../lib/blogData";
+import PostCard from "../../../components/PostCard";
+import CtaBand from "../../../components/CtaBand";
 
-export default async function BlogPostPage({
+type Params = Promise<{ slug: string }>;
+
+export function generateStaticParams() {
+  return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
-}) {
-  const resolvedParams = await params;
-  const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
+  params: Params;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/news-blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: { params: Params }) {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
+  const more = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
   return (
-    <main
-      style={{
-        background: "var(--navy)",
-        minHeight: "100vh",
-        paddingTop: "6rem",
-        paddingBottom: "6rem",
-      }}
-    >
-      <article
-        style={{
-          maxWidth: 800,
-          margin: "0 auto",
-          padding: "0 2rem",
-        }}
-      >
-        <div style={{ marginBottom: "2rem" }}>
-          <Link
-            href="/news-blog"
-            style={{
-              color: "var(--accent)",
-              textDecoration: "none",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-            }}
-          >
-            ← Back to Blog
-          </Link>
-        </div>
+    <main id="main">
+      <div className="article">
+        <article className="container">
+          <div className="article__inner">
+            <Link href="/news-blog" className="back-link">
+              <ArrowLeft size={16} strokeWidth={1.8} />
+              Back to Blog
+            </Link>
 
-        <header style={{ marginBottom: "3rem" }}>
-          <div
-            style={{
-              color: "var(--text-faint)",
-              fontSize: "0.85rem",
-              fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              marginBottom: "1rem",
-            }}
-          >
-            {post.date}
+            <header>
+              <div className="post-meta">
+                <span>{post.date}</span>
+                <span className="post-meta__dot" aria-hidden />
+                <span>{post.ERT}</span>
+              </div>
+              <h1 className="article__title">{post.title}</h1>
+              <p className="lead">{post.excerpt}</p>
+            </header>
+
+            <div className="article__image">
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 840px) 100vw, 760px"
+              />
+            </div>
+
+            <div
+              className="prose"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
           </div>
-          <h1
-            style={{
-              color: "var(--white)",
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2rem, 4vw, 3.2rem)",
-              lineHeight: 1.15,
-              marginBottom: "1.5rem",
-            }}
-          >
-            {post.title}
-          </h1>
-          <p
-            style={{
-              color: "var(--text-muted)",
-              fontSize: "1.1rem",
-              lineHeight: 1.7,
-            }}
-          >
-            {post.excerpt}
-          </p>
-        </header>
+        </article>
+      </div>
 
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "400px",
-            marginBottom: "3rem",
-            borderRadius: "10px",
-            overflow: "hidden",
-            border: "1px solid var(--border)",
-          }}
-        >
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            priority
-            sizes="(max-width: 800px) 100vw, 800px"
-            style={{ objectFit: "cover" }}
-          />
-        </div>
+      {more.length > 0 && (
+        <section className="section section--sand">
+          <div className="container">
+            <div className="section-head" data-reveal>
+              <p className="eyebrow">News / Blog</p>
+              <h2 className="h2">Insights & Updates.</h2>
+            </div>
+            <div className="card-grid card-grid--snap">
+              {more.map((p, i) => (
+                <div
+                  key={p.slug}
+                  data-reveal
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  <PostCard
+                    post={p}
+                    excerpt={false}
+                    sizes="(max-width: 720px) 78vw, 33vw"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-        <div
-          className="blog-content"
-          style={{
-            color: "var(--text-primary)",
-            fontSize: "1.05rem",
-            lineHeight: 1.8,
-          }}
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-      </article>
-
-      <style>{`
-        .blog-content h2 {
-          color: var(--white);
-          font-family: var(--font-display);
-          font-size: 1.8rem;
-          margin-top: 2.5rem;
-          margin-bottom: 1rem;
-        }
-        .blog-content h3 {
-          color: var(--white);
-          font-family: var(--font-display);
-          font-size: 1.4rem;
-          margin-top: 2rem;
-          margin-bottom: 0.8rem;
-        }
-        .blog-content p {
-          margin-bottom: 1.5rem;
-        }
-        .blog-content ul {
-          margin-bottom: 1.5rem;
-          padding-left: 1.5rem;
-          list-style-type: disc;
-        }
-        .blog-content li {
-          margin-bottom: 0.5rem;
-        }
-        .blog-content strong {
-          color: var(--white);
-          font-weight: 600;
-        }
-      `}</style>
+      <CtaBand />
     </main>
   );
 }
