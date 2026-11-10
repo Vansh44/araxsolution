@@ -63,28 +63,37 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  // If user is logged in and tries to access login page, redirect to dashboard
-  if (isLoginPage && user) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
-    return NextResponse.redirect(redirectUrl);
-  }
+  // Only users with a profile are dashboard members. Anyone else who has a
+  // Supabase account (for example from a direct sign-up) gets no access.
+  const needsProfile =
+    isLoginPage || (isDashboardRoute && !isPublicDashboardPage);
 
-  // If user is logged in and NOT on the change-password page,
-  // check if they need to change their password
-  if (
-    user &&
-    isDashboardRoute &&
-    !isChangePasswordPage &&
-    !isPublicDashboardPage
-  ) {
+  if (user && needsProfile) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("must_change_password")
       .eq("id", user.id)
-      .single();
+      .maybeSingle();
 
-    if (profile?.must_change_password) {
+    // Logged-in members on the login page go straight to the dashboard;
+    // non-members stay on it and see a "no access" message.
+    if (isLoginPage) {
+      if (profile) {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = "/dashboard";
+        return NextResponse.redirect(redirectUrl);
+      }
+      return supabaseResponse;
+    }
+
+    if (!profile) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/dashboard/login";
+      redirectUrl.search = "?error=no_access";
+      return NextResponse.redirect(redirectUrl);
+    }
+
+    if (profile.must_change_password) {
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = "/dashboard/change-password";
       return NextResponse.redirect(redirectUrl);

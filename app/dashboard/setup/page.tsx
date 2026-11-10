@@ -18,12 +18,12 @@ export default function SetupPage() {
 
   useEffect(() => {
     async function checkSetup() {
-      // Check if any profiles exist — if so, setup is done
-      const { count } = await supabase
-        .from("profiles")
-        .select("*", { count: "exact", head: true });
+      // Ask the database whether any account exists yet. Counting profile
+      // rows here doesn't work: visitors who aren't signed in can't see any.
+      // If the check fails, treat setup as done rather than showing the form.
+      const { data, error } = await supabase.rpc("setup_required");
 
-      if (count && count > 0) {
+      if (error || data !== true) {
         setAlreadySetup(true);
       }
       setChecking(false);
@@ -37,14 +37,14 @@ export default function SetupPage() {
     setLoading(true);
 
     try {
-      // Create the user via Supabase Auth
+      // Create the user via Supabase Auth. The database makes the first
+      // account a superadmin; the role is never taken from this request.
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: {
             full_name: fullName,
-            role: "superadmin",
           },
         },
       });

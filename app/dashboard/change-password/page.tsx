@@ -41,16 +41,7 @@ export default function ChangePasswordPage() {
     }
 
     // Clear the must_change_password flag
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({ must_change_password: false })
-        .eq("id", user.id);
-    }
+    await supabase.rpc("clear_must_change_password");
 
     // Force a full page reload to ensure the new Supabase cookies
     // are properly sent to the server on the next request.

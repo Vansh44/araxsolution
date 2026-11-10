@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/app/lib/supabase/client";
 
@@ -12,6 +12,20 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // The middleware sends signed-in users without a dashboard profile here
+  // with ?error=no_access.
+  const noAccess = useSyncExternalStore(
+    () => () => {},
+    () =>
+      new URLSearchParams(window.location.search).get("error") === "no_access",
+    () => false,
+  );
+  const shownError =
+    error ||
+    (noAccess
+      ? "This account doesn't have dashboard access. Ask a Super Admin to invite you."
+      : "");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +63,7 @@ export default function LoginPage() {
         </p>
 
         <form className="dash-login-form" onSubmit={handleLogin}>
-          {error && <div className="dash-login-error">{error}</div>}
+          {shownError && <div className="dash-login-error">{shownError}</div>}
 
           <div className="dash-input-group">
             <label className="dash-input-label" htmlFor="login-email">
