@@ -5,6 +5,7 @@ import { ArrowRight, Mail, Phone } from "lucide-react";
 import { site } from "../lib/site";
 
 const contactItems = [
+  { label: "Location", value: site.location },
   { label: "Legal entity", value: site.legal },
   { label: "ABN", value: site.abn },
   {

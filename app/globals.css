@@ -1405,6 +1405,15 @@ a:hover > .text-link svg {
   color: var(--brand-light);
 }
 
+/* A detail line that isn't a link, e.g. the location */
+.contact-line--static {
+  margin: 0;
+}
+
+.contact-line--static:hover {
+  color: #fff;
+}
+
 .contact-line--light {
   border-color: var(--line);
   color: var(--ink);
