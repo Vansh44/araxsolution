@@ -26,7 +26,7 @@ export default function Hero() {
           </h1>
 
           <p className="lead animate-fade-up delay-200">
-            ARAX Solutions Trust helps clients simplify complex project,
+            ARAX Solution Trust helps clients simplify complex project,
             automation, SCADA, control, and telemetry environments with
             practical coordination, technical support, and reliable delivery.
           </p>

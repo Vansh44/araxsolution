@@ -7,7 +7,7 @@ export default function BrandMark({ onClick }: { onClick?: () => void }) {
         AX
       </span>
       <span className="brand__name">
-        <strong>ARAX</strong> Solutions Trust
+        <strong>ARAX</strong> Solution Trust
       </span>
     </Link>
   );

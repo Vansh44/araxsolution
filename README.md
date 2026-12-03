@@ -1,4 +1,4 @@
-# ARAX Solutions Trust — Website
+# ARAX Solution Trust — Website
 
 Built with **Next.js 16** (App Router) + **TypeScript** + **Tailwind CSS**.
 
@@ -29,7 +29,7 @@ Follow the prompts. Your site will be live in ~30 seconds.
    git init
    git add .
    git commit -m "Initial commit"
-   git remote add origin https://github.com/YOUR_USERNAME/arax-solutions.git
+   git remote add origin https://github.com/YOUR_USERNAME/araxsolution.git
    git push -u origin main
    ```
 2. Go to [vercel.com](https://vercel.com) → **Add New Project**

@@ -1,9 +1,9 @@
 // Single source for details repeated across the site.
 export const site = {
   url: "https://araxsolution.com",
-  name: "ARAX Solutions Trust",
+  name: "ARAX Solution Trust",
   tagline: "Simplifying Complexity. Delivering Results.",
-  legal: "ARAX Holdings Pty Ltd ATF ARAX Solutions Trust",
+  legal: "ARAX Holdings Pty Ltd ATF ARAX Solution Trust",
   abn: "72 524 382 619",
   phone: { label: "0469 034 414", href: "tel:+61469034414" },
   email: {
