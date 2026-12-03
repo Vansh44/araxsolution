@@ -1803,6 +1803,31 @@ a:hover > .text-link svg {
   line-height: 1.5;
 }
 
+.focus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.focus-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--brand);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {

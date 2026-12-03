@@ -8,10 +8,15 @@ const contactItems = [
   { label: "Location", value: site.location },
   { label: "Legal entity", value: site.legal },
   { label: "ABN", value: site.abn },
-  {
-    label: "Focus",
-    value: "SCADA, Project Management, Document Control and Telemetry Support",
-  },
+];
+
+const focusAreas = [
+  "SCADA",
+  "Project Management",
+  "Automation",
+  "Process Improvement",
+  "Document Control",
+  "Telemetry Support",
 ];
 
 export default function Contact() {
@@ -56,9 +61,8 @@ export default function Contact() {
             Let&apos;s build something reliable together.
           </h1>
           <p className="lead">
-            Share what you are trying to deliver, where capability is stretched,
-            and what needs clearer coordination. ARAX can help shape the right
-            support model from there.
+            Share your goals, challenges, and coordination needs. ARAX can help
+            find the right support.
           </p>
         </div>
 
@@ -176,11 +180,18 @@ export default function Contact() {
               </div>
             ))}
             <div className="info-row">
+              <p className="info-row__label">Focus</p>
+              <ul className="info-row__value focus-list">
+                {focusAreas.map((area) => (
+                  <li key={area}>{area}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="info-row">
               <p className="info-row__label">Why Work Email?</p>
               <p className="info-row__value">
-                We ask for your professional email to ensure we route your
-                inquiry to the right specialist immediately, saving time for
-                everyone.
+                Please provide your work email so we can connect you with the
+                right specialist.
               </p>
             </div>
           </div>
