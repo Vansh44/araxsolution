@@ -4,12 +4,17 @@
 
 1. Add blog image inside:
 
-"/images/blog/[IMAGE_NAME].png"
+"/images/blog/[IMAGE_NAME].jpg"
+
+Only use images you have the right to use: the client's own photos, or free Unsplash
+photos (not "Unsplash+", which is paid and watermarked). Never save images from other
+websites or Google Images. Add the image's source link to
+public/images/blog/CREDITS.md.
 
 2. Rename image properly
 
 Example:
-blog5.png
+plc-upgrades.jpg
 
 3. Copy the ENTIRE prompt below
 
@@ -89,7 +94,7 @@ title: "Five Ways to Improve SCADA Security for Critical Infrastructure",
 date: "May 2026",
 excerpt:
 "Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
-image: "/images/blog/blog1.png",
+image: "/images/blog/scada-security.jpg",
 ERT: "6 mins read",
 
 content: `

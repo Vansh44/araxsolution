@@ -5,6 +5,7 @@ export const site = {
   tagline: "Simplifying Complexity. Delivering Results.",
   legal: "ARAX Holdings Pty Ltd ATF ARAX Solutions Trust",
   abn: "72 524 382 619",
+  location: "Brisbane, Queensland, Australia",
   phone: { label: "0469 034 414", href: "tel:+61469034414" },
   email: {
     label: "ashu@araxsolution.com",

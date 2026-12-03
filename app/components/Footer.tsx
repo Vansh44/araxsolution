@@ -59,6 +59,7 @@ export default function Footer() {
               <li>
                 <a href={site.email.href}>{site.email.label}</a>
               </li>
+              <li>{site.location}</li>
             </ul>
           </div>
         </div>

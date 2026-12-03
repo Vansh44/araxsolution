@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "../lib/site";
 
 export default function CtaBand() {
@@ -54,6 +54,10 @@ export default function CtaBand() {
             <Mail size={18} strokeWidth={1.6} />
             {site.email.label}
           </a>
+          <p className="contact-line contact-line--static">
+            <MapPin size={18} strokeWidth={1.6} />
+            {site.location}
+          </p>
         </div>
       </div>
     </section>
