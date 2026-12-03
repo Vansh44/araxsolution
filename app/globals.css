@@ -432,19 +432,6 @@ a:hover > .text-link svg {
   text-decoration: none;
 }
 
-.brand__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  background: var(--brand);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
 .brand__name {
   font-size: 16px;
   font-weight: 400;
@@ -2196,12 +2183,6 @@ a:hover > .text-link svg {
   :root {
     --nav-h: 60px;
     --strip-h: 64px;
-  }
-
-  .brand__mark {
-    width: 30px;
-    height: 30px;
-    font-size: 11px;
   }
 
   .brand__name {
