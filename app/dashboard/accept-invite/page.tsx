@@ -82,16 +82,7 @@ export default function AcceptInvitePage() {
     }
 
     // Clear must_change_password flag
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({ must_change_password: false })
-        .eq("id", user.id);
-    }
+    await supabase.rpc("clear_must_change_password");
 
     router.push("/dashboard");
     router.refresh();

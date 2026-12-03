@@ -3,114 +3,125 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const links = [
-  { label: "Who We Are", href: "/who-we-are" },
-  { label: "What We Do", href: "/what-we-do" },
-  { label: "Work With Us", href: "/work-with-us" },
-  { label: "News / Blog", href: "/news-blog" },
-  // { label: "Contact", href: "/contact" },
-];
+import { ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
+import BrandMark from "./BrandMark";
+import { navLinks, site } from "../lib/site";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // While the drawer is open: lock page scroll, close on Escape, and close
+  // if the window grows past the mobile breakpoint.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const desktop = window.matchMedia("(min-width: 961px)");
+    document.body.classList.add("is-locked");
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.body.classList.remove("is-locked");
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
+  }, [menuOpen]);
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <nav
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        padding: "1.1rem 3rem",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        background: scrolled ? "rgba(11,23,36,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(16px)" : "none",
-        borderBottom: scrolled
-          ? "1px solid var(--border)"
-          : "1px solid transparent",
-        transition: "background 0.4s, border-color 0.4s, backdrop-filter 0.4s",
-      }}
-    >
-      <Link href="/" style={{ textDecoration: "none" }}>
-        <span
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "1.15rem",
-            color: "var(--white)",
-          }}
-        >
-          ARAX <span style={{ color: "var(--accent)" }}>Solutions</span> Trust
-        </span>
-      </Link>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="container site-header__inner">
+        <BrandMark onClick={closeMenu} />
 
-      <ul
-        className="desktop-nav"
-        style={{ display: "flex", gap: "2rem", listStyle: "none" }}
+        <nav aria-label="Main">
+          <ul className="nav-links">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="nav-link"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="nav-actions">
+          <Link href="/contact" className="btn btn--dark btn--sm nav-cta">
+            Contact Us
+          </Link>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        className={`mobile-menu ${menuOpen ? "is-open" : ""}`}
+        inert={!menuOpen}
       >
-        {links.map((link) => {
-          const isActive = pathname === link.href;
-          return (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                style={{
-                  color: isActive ? "var(--accent)" : "var(--text-muted)",
-                  fontSize: "0.76rem",
-                  fontWeight: isActive ? 600 : 500,
-                  letterSpacing: "0.1em",
-                  textDecoration: "none",
-                  textTransform: "uppercase",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(event) =>
-                  ((event.target as HTMLElement).style.color = "var(--accent)")
-                }
-                onMouseLeave={(event) =>
-                  ((event.target as HTMLElement).style.color = isActive
-                    ? "var(--accent)"
-                    : "var(--text-muted)")
-                }
-              >
-                {link.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+        <nav aria-label="Mobile" className="container">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="mobile-menu__link"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  {link.label}
+                  <ArrowRight size={18} strokeWidth={1.6} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <Link
-        href="/contact"
-        style={{
-          background: "var(--accent)",
-          borderRadius: "3px",
-          color: "var(--navy)",
-          fontSize: "0.78rem",
-          fontWeight: 600,
-          letterSpacing: "0.08em",
-          padding: "0.5rem 1.4rem",
-          textDecoration: "none",
-          textTransform: "uppercase",
-        }}
-      >
-        Contact Us
-      </Link>
-
-      <style>{`
-        @media (max-width: 860px) {
-          .desktop-nav { display: none !important; }
-        }
-      `}</style>
-    </nav>
+        <div className="container mobile-menu__foot">
+          <Link href="/contact" className="btn btn--dark" onClick={closeMenu}>
+            Contact Us
+          </Link>
+          <a
+            className="contact-line contact-line--light"
+            href={site.phone.href}
+          >
+            <Phone size={18} strokeWidth={1.6} />
+            {site.phone.label}
+          </a>
+          <a
+            className="contact-line contact-line--light"
+            href={site.email.href}
+          >
+            <Mail size={18} strokeWidth={1.6} />
+            {site.email.label}
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }

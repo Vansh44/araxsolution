@@ -1,240 +1,65 @@
-"use client";
-import { MapPin, Layers, LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { InfrastructureScene } from "./art/InfraArt";
 
-function StatCard({
-  label,
-  icon: IconComponent,
-}: {
-  label: string;
-  icon: LucideIcon;
-}) {
-  return (
-    <div
-      style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid var(--border)",
-        borderTop: "2px solid var(--accent)",
-        borderRadius: "10px",
-        padding: "1.4rem",
-        display: "flex",
-        flexDirection: "column",
-        gap: "0.75rem",
-      }}
-    >
-      <IconComponent size={18} color="var(--accent)" strokeWidth={1.5} />
-      <p
-        style={{
-          color: "var(--text-primary)",
-          fontSize: "0.82rem",
-          lineHeight: 1.6,
-          margin: 0,
-        }}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
+const focus = [
+  "Project clarity",
+  "Operational continuity",
+  "High-quality results",
+];
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      style={{
-        alignItems: "center",
-        display: "flex",
-        minHeight: "100vh",
-        overflow: "hidden",
-        padding: "9rem 3rem 6rem",
-        position: "relative",
-      }}
-    >
-      <div
-        aria-hidden
-        style={{
-          background:
-            "linear-gradient(120deg, rgba(0,184,156,0.08), transparent 34%)",
-          inset: 0,
-          pointerEvents: "none",
-          position: "absolute",
-        }}
-      />
-
-      <div
-        className="hero-grid"
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gap: "5rem",
-          gridTemplateColumns: "1fr 1fr",
-          margin: "0 auto",
-          maxWidth: 1080,
-          position: "relative",
-          width: "100%",
-        }}
-      >
-        <div>
-          <p
-            className="animate-fade-up delay-100"
-            style={{
-              alignItems: "center",
-              color: "var(--accent)",
-              display: "flex",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              gap: "0.7rem",
-              letterSpacing: "0.2em",
-              marginBottom: "1.4rem",
-              textTransform: "uppercase",
-            }}
-          >
-            <span className="pulse-dot" />
+    <section id="home" className="hero" data-anim>
+      <div className="container hero__inner">
+        <div className="hero__copy on-dark">
+          <p className="eyebrow animate-fade-up">
             Australian-Based · SCADA · Control · Telemetry
           </p>
 
-          <h1
-            className="animate-fade-up delay-200"
-            style={{
-              color: "var(--white)",
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2.6rem, 4.5vw, 4rem)",
-              letterSpacing: "-0.015em",
-              lineHeight: 1.08,
-              marginBottom: "1.6rem",
-            }}
-          >
+          <h1 className="display animate-fade-up delay-100">
             Simplifying
             <br />
-            <em style={{ color: "var(--accent)", fontStyle: "italic" }}>
-              Complexity.
-            </em>
+            <span className="accent">Complexity.</span>
             <br />
             Delivering Results.
           </h1>
 
-          <p
-            className="animate-fade-up delay-300"
-            style={{
-              color: "var(--text-muted)",
-              fontSize: "0.95rem",
-              lineHeight: 1.8,
-              marginBottom: "2.5rem",
-              maxWidth: 420,
-            }}
-          >
+          <p className="lead animate-fade-up delay-200">
             ARAX Solutions Trust helps clients simplify complex project,
             automation, SCADA, control, and telemetry environments with
             practical coordination, technical support, and reliable delivery.
           </p>
 
-          <div
-            className="animate-fade-up delay-400"
-            style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
-          >
-            <HeroButton href="/what-we-do" primary>
-              What We Do →
-            </HeroButton>
-            <HeroButton href="/who-we-are">Who We Are</HeroButton>
+          <div className="btn-row animate-fade-up delay-300">
+            <Link href="/what-we-do" className="btn btn--light">
+              What We Do
+              <ArrowRight size={16} strokeWidth={2} />
+            </Link>
+            <Link href="/who-we-are" className="btn btn--outline-light">
+              Who We Are
+            </Link>
           </div>
         </div>
 
-        <div
-          className="animate-fade-up delay-300"
-          style={{
-            display: "grid",
-            gap: "1rem",
-            gridTemplateColumns: "1fr 1fr",
-          }}
-        >
-          <StatCard
-            icon={MapPin}
-            label="Australian-based service provider with extended delivery capability"
-          />
-          <StatCard
-            icon={Layers}
-            label="Supporting the Water & Wastewater, Power & Renewable Energy, and Mining sectors"
-          />
-          <div
-            style={{
-              background: "var(--accent-dim)",
-              border: "1px solid var(--accent-border)",
-              borderRadius: "10px",
-              gridColumn: "span 2",
-              padding: "1.6rem",
-            }}
-          >
-            <div
-              style={{
-                color: "var(--accent)",
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                marginBottom: "0.6rem",
-              }}
-            >
-              FOCUS
-            </div>
-            <div
-              style={{
-                color: "var(--white)",
-                fontFamily: "var(--font-display)",
-                fontSize: "1.8rem",
-                lineHeight: 1,
-                marginBottom: "0.4rem",
-              }}
-            >
-              Simplifying{" "}
-              <span style={{ color: "var(--accent)", fontStyle: "italic" }}>
-                Complexity.
-              </span>
-            </div>
-            <div
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "0.78rem",
-                lineHeight: 1.5,
-              }}
-            >
-              Project clarity · Operational continuity · High-quality results
-            </div>
-          </div>
+        <div className="hero__art">
+          <InfrastructureScene draw />
         </div>
       </div>
 
-      <style>{`
-        @media (max-width: 860px) {
-          .hero-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
-        }
-      `}</style>
+      <div className="hero-strip">
+        <ul className="container hero-strip__list">
+          <li className="hero-strip__item">
+            <span className="hero-strip__label">Focus</span>
+            Simplifying Complexity.
+          </li>
+          {focus.map((item) => (
+            <li key={item} className="hero-strip__item">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
-  );
-}
-
-function HeroButton({
-  children,
-  href,
-  primary = false,
-}: {
-  children: React.ReactNode;
-  href: string;
-  primary?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      style={{
-        background: primary ? "var(--accent)" : "transparent",
-        border: primary ? "none" : "1px solid var(--border-hover)",
-        borderRadius: "3px",
-        color: primary ? "var(--navy)" : "var(--text-primary)",
-        fontSize: "0.85rem",
-        fontWeight: primary ? 600 : 500,
-        letterSpacing: "0.04em",
-        padding: "0.8rem 1.8rem",
-        textDecoration: "none",
-      }}
-    >
-      {children}
-    </a>
   );
 }

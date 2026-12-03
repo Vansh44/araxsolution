@@ -103,8 +103,6 @@ export async function POST(req: NextRequest) {
         redirectTo: `${siteUrl}/dashboard/login`,
         data: {
           full_name,
-          role,
-          must_change_password: true,
           temp_password: tempPassword,
         },
       });
@@ -114,18 +112,34 @@ export async function POST(req: NextRequest) {
     }
 
     if (inviteData.user) {
-      // 2. Update the newly created user's password to the temp password
+      // 2. Create the dashboard profile. The database no longer creates one
+      // for new sign-ups (only for the very first account), so this is the
+      // only way an account gets dashboard access and a role.
+      const { error: profileError } = await adminClient
+        .from("profiles")
+        .upsert({
+          id: inviteData.user.id,
+          email,
+          full_name,
+          role,
+          must_change_password: true,
+        });
+
+      if (profileError) {
+        // Don't leave behind an auth user who can't use the dashboard.
+        await adminClient.auth.admin.deleteUser(inviteData.user.id);
+        return NextResponse.json(
+          { error: "Failed to create user profile" },
+          { status: 500 },
+        );
+      }
+
+      // 3. Update the newly created user's password to the temp password
       // and auto-confirm their email so they can actually log in manually.
       await adminClient.auth.admin.updateUserById(inviteData.user.id, {
         password: tempPassword,
         email_confirm: true,
       });
-
-      // 3. Ensure the custom profile has the correct flags
-      await adminClient
-        .from("profiles")
-        .update({ must_change_password: true })
-        .eq("id", inviteData.user.id);
     }
 
     return NextResponse.json(
