@@ -75,8 +75,8 @@ export const sectors: {
   },
   {
     art: "mining",
-    image: "/images/site/sector-mining.jpg",
-    alt: "Haul truck working in an open-cut mine",
+    image: "/images/site/sector-mining-open-cut.jpg",
+    alt: "Excavators and haul trucks working in an open-cut mine",
     label: "Mining & Resources",
   },
 ];

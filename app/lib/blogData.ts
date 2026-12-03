@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 2026",
     excerpt:
       "Exploring practical cybersecurity measures to secure SCADA and industrial control systems against evolving threats and vulnerabilities.",
-    image: "/images/blog/blog1.png",
+    image: "/images/blog/scada-security.jpg",
     ERT: "6 mins read",
 
     content: `
@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
     date: "June 2025",
     excerpt:
       "How modern SCADA platforms are evolving beyond monitoring to enable secure, data-driven industrial operations and intelligent decision-making.",
-    image: "/images/blog/blog2.png",
+    image: "/images/blog/modern-scada.jpg",
     ERT: "4 mins read",
 
     content: `
@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 2026",
     excerpt:
       "Understanding how cloud-connected control systems are transforming industrial automation through real-time analytics and digital twin technology.",
-    image: "/images/blog/blog3.png",
+    image: "/images/blog/digital-twins.jpg",
     ERT: "8 mins read",
 
     content: `
@@ -239,7 +239,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 2026",
     excerpt:
       "Why strategic investment in SCADA systems and operational technologies is essential for long-term industrial growth and competitiveness.",
-    image: "/images/blog/blog4.png",
+    image: "/images/blog/investing-in-scada.jpg",
     ERT: "5 mins read",
 
     content: `
